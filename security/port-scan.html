@@ -16,9 +16,10 @@
     table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#f1f5f9;font-weight:800}tr:nth-child(even) td{background:#fafcff}
     code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef2ff;color:#243b75;padding:2px 6px;border-radius:5px;font-size:.93em}.code{display:block;overflow:auto;background:#101827;color:#e5edf8;padding:14px 16px;border-radius:10px;margin:10px 0;font-family:ui-monospace,Consolas,monospace}
     .flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0}.node{border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:10px 14px;text-align:center;min-width:120px}.arrow{font-weight:900;color:var(--blue);font-size:20px}
+    .handshake{border:1px solid var(--line);border-radius:14px;background:#f8fbff;padding:14px;margin:14px 0 22px}.handshake-head{display:flex;justify-content:space-between;padding:0 9% 4px;font-weight:800;color:var(--navy)}.handshake svg{display:block;width:100%;height:auto;max-height:250px}.handshake-note{text-align:center;background:#eaf2ff;border-radius:9px;padding:9px;font-size:14px}.scan-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.scan-panel{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.scan-panel h4{margin:0 0 12px;font-size:16px}.scan-step{display:grid;grid-template-columns:25px 1fr;gap:3px 8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.scan-step b{grid-row:span 2;background:#e0e7ff;color:#1e40af;border-radius:50%;width:23px;height:23px;text-align:center;line-height:23px}.scan-step strong{grid-column:2;color:#1d4ed8;font-size:14px}.scan-result{text-align:center;border-radius:9px;padding:10px;margin-top:12px;font-weight:800;font-size:14px}.scan-result.good{background:#dcfce7;color:#166534}.scan-result.warn{background:#fff7ed;color:#9a3412}
     .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:800;font-size:12px}.open{background:#dcfce7;color:#166534}.closed{background:#fee2e2;color:#991b1b}.filtered{background:#fef3c7;color:#92400e}
     .quiz{background:#f8fafc;border-radius:12px;padding:15px;margin-top:12px}.quiz summary{cursor:pointer;font-weight:800}.foot{color:var(--muted);font-size:13px;text-align:center;padding:20px}
-    @media(max-width:640px){.hero{padding:36px 18px}.card,.toc{padding:17px}table{display:block;overflow-x:auto;white-space:normal}th,td{min-width:110px}}
+    @media(max-width:640px){.hero{padding:36px 18px}.card,.toc{padding:17px}table{display:block;overflow-x:auto;white-space:normal}th,td{min-width:110px}.scan-compare{grid-template-columns:1fr}.handshake{padding:8px}.handshake-head{padding:0 5%;font-size:13px}.handshake svg{min-height:150px}}
   </style>
 </head>
 <body>
@@ -66,6 +67,44 @@
 
   <section class="card" id="types">
     <h2>3. 대표적인 TCP 스캔 기법</h2>
+    <h3>먼저 이해하는 TCP 3-Way Handshake</h3>
+    <p>TCP는 데이터를 주고받기 전에 클라이언트와 서버가 <strong>SYN → SYN+ACK → ACK</strong> 순서로 연결을 설정합니다.</p>
+    <div class="handshake">
+      <div class="handshake-head"><span>클라이언트</span><span>서버</span></div>
+      <svg viewBox="0 0 720 230" role="img" aria-label="TCP 3-Way Handshake: 클라이언트에서 서버로 SYN, 서버에서 클라이언트로 SYN과 ACK, 클라이언트에서 서버로 ACK 전송">
+        <defs><marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#2563eb" stroke-width="1.4"/></marker></defs>
+        <line x1="135" y1="18" x2="135" y2="208" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+        <line x1="585" y1="18" x2="585" y2="208" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M145 55 L575 55" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+        <text x="360" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">① SYN</text>
+        <path d="M575 115 L145 115" stroke="#087f5b" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+        <text x="360" y="103" text-anchor="middle" font-size="17" font-weight="700" fill="#087f5b">② SYN + ACK</text>
+        <path d="M145 175 L575 175" stroke="#a16207" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+        <text x="360" y="163" text-anchor="middle" font-size="17" font-weight="700" fill="#a16207">③ ACK</text>
+        <text x="360" y="218" text-anchor="middle" font-size="14" fill="#475569">TCP 연결 설정 완료</text>
+      </svg>
+      <div class="handshake-note"><strong>암기:</strong> SYN(연결 요청) → SYN+ACK(요청 수락) → ACK(수락 확인)</div>
+    </div>
+
+    <h3>포트 스캔에서 핸드셰이크 비교</h3>
+    <div class="scan-compare">
+      <div class="scan-panel">
+        <h4>TCP Connect Scan · -sT</h4>
+        <div class="scan-step"><b>1</b><span>클라이언트 → 서버</span><strong>SYN</strong></div>
+        <div class="scan-step"><b>2</b><span>서버 → 클라이언트</span><strong>SYN + ACK</strong></div>
+        <div class="scan-step"><b>3</b><span>클라이언트 → 서버</span><strong>ACK</strong></div>
+        <div class="scan-result good">3-Way Handshake 완료<br>TCP 연결 성립</div>
+      </div>
+      <div class="scan-panel">
+        <h4>SYN Scan · -sS</h4>
+        <div class="scan-step"><b>1</b><span>스캐너 → 대상</span><strong>SYN</strong></div>
+        <div class="scan-step"><b>2</b><span>대상 → 스캐너</span><strong>SYN + ACK</strong></div>
+        <div class="scan-step"><b>3</b><span>스캐너 → 대상</span><strong>RST</strong></div>
+        <div class="scan-result warn">연결 완료 전 중단<br>Half-Open Scan</div>
+      </div>
+    </div>
+    <div class="callout"><strong>시험 핵심:</strong> <code>-sT</code>는 ACK를 보내 연결을 완성하지만, <code>-sS</code>는 SYN+ACK를 받은 뒤 RST로 연결을 중단합니다.</div>
+
     <h3>① TCP Connect Scan <code>-sT</code></h3>
     <p>운영체제의 TCP 연결 기능을 이용해 <strong>3-Way Handshake를 끝까지 완료</strong>합니다. 연결이 실제로 성립하므로 결과가 명확하지만, 대상 서비스에 연결 기록이 남을 가능성이 높습니다.</p>
     <div class="flow"><div class="node">스캐너<br><small>SYN</small></div><div class="arrow">→</div><div class="node">대상 포트<br><small>SYN+ACK</small></div><div class="arrow">←</div><div class="node">스캐너<br><small>ACK</small></div></div>
