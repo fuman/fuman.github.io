@@ -132,6 +132,12 @@ h2{font-size:22px;margin:28px 0 12px}.section-desc{color:var(--muted);margin-top
 <dl><dt>악용 원리</dt><dd>UDP 기반 DNS 질의에 출발지 IP를 피해자로 위조하면 응답은 피해자에게 전송됨</dd><dt>ANY 질의</dt><dd>QTYPE=ANY(유형 코드 255)는 해당 이름에 대해 서버가 보유한 일부 또는 여러 레코드 정보를 요청하는 메타 질의. 과거에는 큰 응답을 유도하는 데 악용됐지만, 현재는 RFC 8482에 따라 서버가 일부 레코드만 보내거나 최소 응답을 보낼 수 있음</dd><dt>TXT 레코드</dt><dd>도메인에 임의의 텍스트 정보를 저장하는 DNS 리소스 레코드. SPF, DKIM, 도메인 소유권 확인 등에 사용되며, 긴 TXT 응답이 증폭 요인으로 악용될 수 있음</dd><dt>공격 유형</dt><dd>DRDoS(Distributed Reflection Denial of Service, 분산 반사 서비스 거부 공격). 여러 DNS 서버를 반사체(Reflector)로 이용해 응답 트래픽을 피해자에게 집중시킴</dd><dt>핵심 용어</dt><dd>IP Spoofing + DNS + UDP + Reflection(반사) + Amplification(증폭) + DRDoS</dd><dt>DDoS와 차이</dt><dd>DDoS는 여러 공격원이 피해자를 직접 공격하는 방식이고, DRDoS는 출발지 IP를 위조해 여러 중간 서버의 응답이 피해자에게 전달되도록 하는 방식</dd><dt>방어</dt><dd>출발지 IP 위조 방지(BCP 38 등), 재귀 DNS 서버 접근제어, ANY 응답 최소화(RFC 8482), 응답률 제한(RRL)</dd></dl>
 <div class="memory">암기: 작은 DNS 요청을 위조 IP로 보내고, 큰 DNS 응답을 피해자에게 돌려보내는 반사·증폭 공격</div>
 </article>
+<article class="attack" data-terms="memcached amplification 멤캐시드 증폭 반사 reflection ddos drdos distributed reflection denial of service 분산 반사 서비스 거부 udp 11211 ip spoofing cache 서버">
+<div class="topline"><h3>Memcached Amplification Attack (멤캐시드 증폭 공격)</h3><span class="tag">반사·증폭형 DRDoS</span></div>
+<p>인터넷에 노출된 Memcached 서버의 UDP 서비스를 악용하는 공격. 공격자는 출발지 IP를 피해자 주소로 위조한 작은 요청을 보내고, 서버가 반환하는 큰 응답이 피해자에게 전달되도록 하여 대량의 트래픽을 유발한다.</p>
+<dl><dt>악용 대상</dt><dd>외부에 노출된 Memcached 서버의 UDP 서비스(기본 포트 11211)</dd><dt>공격 원리</dt><dd>IP Spoofing으로 요청의 출발지 주소를 피해자로 위조 → Memcached 서버가 응답 → 큰 응답이 피해자에게 전달</dd><dt>핵심 특징</dt><dd>작은 요청으로 큰 응답을 유도하는 트래픽 증폭, 여러 서버를 반사체(Reflector)로 이용</dd><dt>공격 유형</dt><dd>DRDoS(Distributed Reflection Denial of Service, 분산 반사 서비스 거부 공격)</dd><dt>방어</dt><dd>Memcached 서비스를 인터넷에 직접 노출하지 않기, UDP 비활성화 또는 필요한 네트워크로 접근 제한, 방화벽으로 UDP 11211 차단, 출발지 IP 위조 방지(BCP 38 등)</dd></dl>
+<div class="memory">암기: Memcached 서버의 UDP 11211을 악용해 작은 요청을 큰 응답으로 바꾸고 피해자에게 반사하는 DRDoS 공격</div>
+</article>
 </div></section>
 <section data-category="스푸핑·위변조"><h2>3. 스푸핑·위변조 공격</h2><p class="section-desc">신뢰할 수 있는 대상인 것처럼 주소·신원·정보를 속이는 공격</p><div class="grid">
 <article class="attack" data-terms="ip spoofing 출발지 주소 위조"><div class="topline"><h3>IP Spoofing</h3><span class="tag">IP 주소 위조</span></div><p>패킷의 출발지 IP 주소를 다른 주소로 위조해 송신자를 속이는 공격.</p><dl><dt>목적</dt><dd>신뢰 관계 악용, 추적 회피, 반사·증폭 공격</dd><dt>핵심</dt><dd>출발지 IP 위조</dd></dl><div class="memory">암기: IP 주소를 속인다</div></article>
