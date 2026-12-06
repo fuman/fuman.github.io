@@ -301,7 +301,7 @@ return map[title]||["공격 트래픽·데이터","프로토콜 필드 및 요�
 }
 function buildGenericInfographic(title){
 const d=flowDefs[title];if(!d)return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><text x="30" y="60">그림 데이터가 없습니다.</text></svg>';
-const ns=d.n||[],es=d.e||[],detail=detailForAttack(title),W=1536,H=Math.max(650,250+es.length*108),leftW=1060;
+const ns=d.n||[],es=d.e||[],detail=detailForAttack(title),W=1536,H=Math.max(760,560+es.length*110),leftW=1060;
 const xFor=i=>ns.length===1?leftW/2:105+i*(820/(ns.length-1));
 let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+svgEsc(title)+' 상세 공격 흐름도"><defs><linearGradient id="gHead" x2="1"><stop stop-color="#082d69"/><stop offset="1" stop-color="#174b91"/></linearGradient><marker id="gBlue" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="none" stroke="#1768d8" stroke-width="2"/></marker><marker id="gRed" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="none" stroke="#d51f28" stroke-width="2"/></marker></defs><rect x="4" y="4" width="1528" height="'+(H-8)+'" rx="22" fill="#fff" stroke="#173c78" stroke-width="3"/><path d="M5 25Q5 5 25 5H1511Q1531 5 1531 25V82H5Z" fill="url(#gHead)"/><text x="35" y="55" fill="#fff" font-size="32" font-weight="bold">'+svgEsc(title)+' 공격</text><text x="1490" y="51" fill="#fff" font-size="18" text-anchor="end">공격자 → 네트워크/중간 장비 → 대상 시스템</text>';
 s+='<text x="45" y="118" font-size="19" fill="#38516e" font-weight="bold">① 통신 객체 및 네트워크 경로</text>';
