@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="정보보안기사 네트워크 보안 학습자료 - TCP 포트 스캔과 Nmap 스캔 기법 정리">
+  <title>TCP Port Scan | 네트워크 보안</title>
+  <style>
+    :root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--navy:#14213d;--green:#087f5b;--red:#c2413b;--amber:#a16207;--soft:#eff6ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.72}
+    .hero{background:linear-gradient(135deg,#14213d,#1d4ed8);color:#fff;padding:48px 20px 42px}.hero-inner,main{max-width:1020px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:800;color:#bfdbfe}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:10px 0}.hero p{margin:12px 0 0;color:#dbeafe;max-width:720px}
+    main{padding:26px 18px 70px}.toc,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(15,23,42,.035)}.toc h2,.card h2{margin:0 0 12px;font-size:21px}.toc ul{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding-left:20px}.toc a{color:var(--blue);text-decoration:none}.toc a:hover{text-decoration:underline}
+    h2{scroll-margin-top:16px}h3{font-size:17px;margin:20px 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.lead{font-size:17px}.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;margin-right:6px}
+    .callout{padding:14px 16px;border-radius:12px;background:var(--soft);border-left:4px solid var(--blue);margin:14px 0}.warning{background:#fff7ed;border-left-color:#f59e0b}.success{background:#ecfdf5;border-left-color:#10b981}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.mini strong{display:block;margin-bottom:4px}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#f1f5f9;font-weight:800}tr:nth-child(even) td{background:#fafcff}
+    code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef2ff;color:#243b75;padding:2px 6px;border-radius:5px;font-size:.93em}.code{display:block;overflow:auto;background:#101827;color:#e5edf8;padding:14px 16px;border-radius:10px;margin:10px 0;font-family:ui-monospace,Consolas,monospace}
+    .flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0}.node{border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:10px 14px;text-align:center;min-width:120px}.arrow{font-weight:900;color:var(--blue);font-size:20px}
+    .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:800;font-size:12px}.open{background:#dcfce7;color:#166534}.closed{background:#fee2e2;color:#991b1b}.filtered{background:#fef3c7;color:#92400e}
+    .quiz{background:#f8fafc;border-radius:12px;padding:15px;margin-top:12px}.quiz summary{cursor:pointer;font-weight:800}.foot{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+    @media(max-width:640px){.hero{padding:36px 18px}.card,.toc{padding:17px}table{display:block;overflow-x:auto;white-space:normal}th,td{min-width:110px}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">정보보안기사 · 네트워크 보안</div>
+    <h1>TCP Port Scan</h1>
+    <p>포트 스캔의 목적부터 TCP 응답 패턴, 스텔스 스캔, Nmap 옵션까지 시험에 필요한 핵심 내용을 한 번에 정리합니다.</p>
+  </div>
+</header>
+<main>
+  <nav class="toc" aria-label="목차">
+    <h2>학습 목차</h2>
+    <ul>
+      <li><a href="#concept">포트 스캔이란?</a></li><li><a href="#state">포트 상태</a></li><li><a href="#types">TCP 스캔 종류</a></li>
+      <li><a href="#stealth">스텔스 스캔</a></li><li><a href="#nmap">Nmap 명령어</a></li><li><a href="#exam">시험 핵심 정리</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="concept">
+    <h2>1. 포트 스캔(Port Scan)이란?</h2>
+    <p class="lead"><strong>대상 시스템의 어떤 포트가 열려 있는지, 닫혀 있는지 또는 방화벽 등에 의해 차단되는지 확인하는 행위</strong>입니다.</p>
+    <div class="callout"><strong>핵심:</strong> 포트 스캔은 반드시 서비스에 로그인하거나 데이터를 주고받기 위한 연결이 목적은 아닙니다. 포트의 상태를 파악하는 것이 주된 목적입니다.</div>
+    <div class="grid">
+      <div class="mini"><strong>포트 스캔</strong>포트가 열림(Open), 닫힘(Closed), 차단(Filtered)인지 확인</div>
+      <div class="mini"><strong>서비스 탐지</strong>열린 포트에서 어떤 서비스와 버전이 동작하는지 확인</div>
+      <div class="mini"><strong>취약점 스캔</strong>서비스나 시스템에 알려진 보안 취약점이 있는지 점검</div>
+    </div>
+    <h3>포트는 서비스가 드나드는 통로</h3>
+    <p>IP 주소가 건물의 주소라면 포트 번호는 건물 안의 출입문 번호와 비슷합니다. 포트 스캔은 각 출입문이 열려 있는지 확인하는 과정으로 이해하면 쉽습니다.</p>
+  </section>
+
+  <section class="card" id="state">
+    <h2>2. 포트 상태 3가지</h2>
+    <table>
+      <thead><tr><th>상태</th><th>의미</th><th>쉽게 이해하기</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill open">Open</span></td><td>해당 포트에서 서비스가 연결을 기다리고 있음</td><td>출입문이 열려 있고 응답하는 서비스가 있음</td></tr>
+        <tr><td><span class="pill closed">Closed</span></td><td>대상 호스트에는 도달했지만 해당 포트에서 수신 대기하는 서비스가 없음</td><td>출입문은 있지만 담당 서비스가 없어 거절함</td></tr>
+        <tr><td><span class="pill filtered">Filtered</span></td><td>방화벽 또는 네트워크 필터링 때문에 포트 상태를 판단하기 어려움</td><td>경비원이 막거나 응답을 가려 내부 상태를 알 수 없음</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">참고: Nmap은 상황에 따라 unfiltered, open|filtered, closed|filtered 등의 세부 상태도 표시할 수 있습니다.</p>
+  </section>
+
+  <section class="card" id="types">
+    <h2>3. 대표적인 TCP 스캔 기법</h2>
+    <h3>① TCP Connect Scan <code>-sT</code></h3>
+    <p>운영체제의 TCP 연결 기능을 이용해 <strong>3-Way Handshake를 끝까지 완료</strong>합니다. 연결이 실제로 성립하므로 결과가 명확하지만, 대상 서비스에 연결 기록이 남을 가능성이 높습니다.</p>
+    <div class="flow"><div class="node">스캐너<br><small>SYN</small></div><div class="arrow">→</div><div class="node">대상 포트<br><small>SYN+ACK</small></div><div class="arrow">←</div><div class="node">스캐너<br><small>ACK</small></div></div>
+    <div class="callout">연결을 완성하는 방식입니다. <strong>3-Way Handshake 완료</strong>가 핵심입니다.</div>
+
+    <h3>② SYN Scan / Half-Open Scan <code>-sS</code></h3>
+    <p>SYN을 보내 응답을 확인하지만, 정상적인 연결을 끝까지 완성하지 않습니다. 그래서 <strong>Half-Open(반개방) 스캔</strong>이라고 합니다.</p>
+    <table><thead><tr><th>대상 포트</th><th>주요 응답</th><th>판단</th></tr></thead><tbody>
+      <tr><td>Open</td><td><code>SYN+ACK</code></td><td>열림으로 판단한 뒤 스캐너가 <code>RST</code>를 보내 연결을 중단</td></tr>
+      <tr><td>Closed</td><td><code>RST+ACK</code></td><td>닫힘</td></tr>
+      <tr><td>Filtered</td><td>응답 없음 또는 ICMP 오류</td><td>필터링 가능성</td></tr>
+    </tbody></table>
+    <div class="callout success"><strong>암기:</strong> SYN Scan은 연결을 완성하지 않는다. Open이면 SYN+ACK를 받고 스캐너가 RST로 끝낸다.</div>
+
+    <h3>③ FIN / NULL / Xmas Scan</h3>
+    <p>정상적인 연결 설정 절차와 다른 TCP 플래그 조합을 보내 응답 차이로 포트 상태를 추정합니다. 대표적인 스텔스 스캔 기법으로 다뤄집니다.</p>
+    <table><thead><tr><th>스캔</th><th>전송 플래그</th><th>Nmap 옵션</th><th>기억법</th></tr></thead><tbody>
+      <tr><td>FIN Scan</td><td><code>FIN</code></td><td><code>-sF</code></td><td>연결 종료를 뜻하는 FIN만 전송</td></tr>
+      <tr><td>NULL Scan</td><td>설정된 플래그 없음</td><td><code>-sN</code></td><td>플래그가 NULL(없음)</td></tr>
+      <tr><td>Xmas Scan</td><td><code>FIN + PSH + URG</code></td><td><code>-sX</code></td><td>여러 플래그가 켜져 트리처럼 반짝인다는 이름</td></tr>
+    </tbody></table>
+    <p><strong>일반적인 응답 패턴(교재 기준)</strong></p>
+    <table><thead><tr><th>포트 상태</th><th>FIN / NULL / Xmas 응답</th><th>판단</th></tr></thead><tbody>
+      <tr><td><span class="pill open">Open</span></td><td>응답 없음</td><td>열림 또는 필터링 가능성</td></tr>
+      <tr><td><span class="pill closed">Closed</span></td><td><code>RST+ACK</code>로 표시되는 경우</td><td>닫힘</td></tr>
+    </tbody></table>
+    <div class="callout warning"><strong>왜 Open이면 응답이 없을까?</strong><br>FIN/NULL/Xmas 스캔은 이미 연결된 세션에서 정상적으로 종료하는 절차가 아닙니다. 연결이 성립되지 않은 상태에서 비정상적인 플래그 조합이 도착하면, 일반적인 TCP/IP 구현에서는 Open 포트가 이를 무시할 수 있습니다. 반면 Closed 포트는 연결을 받아줄 서비스가 없으므로 RST 계열 응답을 보냅니다.</div>
+    <p class="muted">주의: 실제 RST 응답의 ACK 비트 표시는 수신 세그먼트의 플래그와 운영체제 구현 등에 따라 달라질 수 있습니다. 시험에서는 사용하는 교재의 대표 패턴을 기준으로 기억하되, RST와 RST+ACK를 모든 환경에서 절대적으로 동일하다고 단정하지 않습니다.</p>
+
+    <h3>④ ACK Scan <code>-sA</code></h3>
+    <p>ACK 플래그가 설정된 패킷을 보내 방화벽의 필터링 여부를 확인합니다. <strong>Open과 Closed를 구분하는 스캔이 아닙니다.</strong></p>
+    <table><thead><tr><th>응답</th><th>Nmap 판단</th><th>의미</th></tr></thead><tbody>
+      <tr><td><code>RST</code> 수신</td><td>Unfiltered</td><td>패킷이 필터링되지 않고 대상까지 도달한 것으로 판단</td></tr>
+      <tr><td>응답 없음 또는 특정 ICMP 오류</td><td>Filtered</td><td>방화벽 등에서 차단되었을 가능성</td></tr>
+    </tbody></table>
+    <div class="callout"><strong>시험 포인트:</strong> ACK Scan은 포트가 열렸는지 닫혔는지가 아니라, 방화벽이 패킷을 통과시키는지 확인합니다.</div>
+  </section>
+
+  <section class="card" id="stealth">
+    <h2>4. 스텔스 스캔(Stealth Scan)</h2>
+    <p><strong>Stealth = 은밀한, 조용한</strong>이라는 뜻입니다. 일반적인 TCP 연결을 완성하지 않거나 특수한 플래그를 사용해 탐지를 어렵게 하려는 스캔 기법을 가리킵니다.</p>
+    <ul>
+      <li>대표 기법: SYN, FIN, NULL, Xmas Scan</li>
+      <li>특징: TCP 연결을 끝까지 맺지 않아 일반적인 서비스 연결 로그를 줄일 수 있음</li>
+      <li>한계: 완전히 흔적이 없어지는 것은 아니며 IDS/IPS, 방화벽, 네트워크 모니터링 장비에서 탐지될 수 있음</li>
+    </ul>
+    <div class="callout warning">스텔스는 '탐지 불가능'이라는 뜻이 아닙니다. 연결 기록을 줄일 수 있다는 의미로 이해해야 합니다.</div>
+  </section>
+
+  <section class="card" id="nmap">
+    <h2>5. Nmap(Network Mapper)</h2>
+    <p>네트워크에 연결된 호스트와 열린 포트 등을 탐색·분석하는 대표적인 네트워크 스캐닝 도구입니다. <strong>Nmap = Network Mapper</strong>로 기억하면 됩니다.</p>
+    <table><thead><tr><th>옵션</th><th>스캔 기법</th><th>핵심 키워드</th></tr></thead><tbody>
+      <tr><td><code>-sT</code></td><td>TCP Connect</td><td>3-Way Handshake 완료</td></tr>
+      <tr><td><code>-sS</code></td><td>SYN</td><td>Half-Open</td></tr>
+      <tr><td><code>-sF</code></td><td>FIN</td><td>FIN 플래그</td></tr>
+      <tr><td><code>-sN</code></td><td>NULL</td><td>플래그 없음</td></tr>
+      <tr><td><code>-sX</code></td><td>Xmas</td><td>FIN + PSH + URG</td></tr>
+      <tr><td><code>-sA</code></td><td>ACK</td><td>방화벽 필터링 확인</td></tr>
+    </tbody></table>
+    <h3>명령어 예시</h3>
+    <code class="code">nmap -sS 192.0.2.10</code>
+    <code class="code">nmap -sT 192.0.2.10</code>
+    <code class="code">nmap -sF 192.0.2.10</code>
+    <code class="code">nmap -sA 192.0.2.10</code>
+    <p class="muted">위 IP는 문서 예시용 주소입니다. 스캔은 반드시 본인 소유 시스템 또는 명시적으로 허가받은 대상에서만 수행해야 합니다.</p>
+  </section>
+
+  <section class="card" id="exam">
+    <h2>6. 시험 직전 핵심 암기</h2>
+    <table><thead><tr><th>기법</th><th>한 줄 암기</th></tr></thead><tbody>
+      <tr><td>TCP Connect</td><td>3-Way Handshake를 완성한다.</td></tr>
+      <tr><td>SYN</td><td>Half-Open, 연결을 완성하지 않는다.</td></tr>
+      <tr><td>FIN</td><td>FIN 플래그만 설정한다.</td></tr>
+      <tr><td>NULL</td><td>TCP 플래그를 설정하지 않는다.</td></tr>
+      <tr><td>Xmas</td><td>FIN + PSH + URG를 설정한다.</td></tr>
+      <tr><td>ACK</td><td>Open/Closed 구분이 아니라 방화벽 필터링 확인이다.</td></tr>
+      <tr><td>Stealth</td><td>은밀한 스캔이지만 탐지 불가능한 것은 아니다.</td></tr>
+    </tbody></table>
+    <details class="quiz"><summary>확인 문제 1 — SYN Scan에서 Open 포트의 응답은?</summary><p><strong>정답: SYN+ACK</strong>. 스캐너는 연결을 완성하지 않고 RST를 보내 중단합니다.</p></details>
+    <details class="quiz"><summary>확인 문제 2 — NULL Scan에서 전송하는 TCP 플래그는?</summary><p><strong>정답: 없음</strong>. TCP 제어 플래그를 하나도 설정하지 않습니다.</p></details>
+    <details class="quiz"><summary>확인 문제 3 — ACK Scan의 주된 목적은?</summary><p><strong>정답: 방화벽의 패킷 필터링 여부 확인</strong>. 포트의 Open/Closed 상태를 구분하는 기법이 아닙니다.</p></details>
+    <details class="quiz"><summary>확인 문제 4 — Xmas Scan의 플래그 조합은?</summary><p><strong>정답: FIN + PSH + URG</strong>.</p></details>
+  </section>
+  <div class="foot">정보보안기사 필기 · 네트워크 보안 학습 노트</div>
+</main>
+</body>
+</html>
