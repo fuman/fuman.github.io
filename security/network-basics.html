@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="정보보안기사 시험 대비 TCP 프로토콜 구조와 헤더 필드 학습 자료">
+<title>정보보안기사 | 네트워크 기초 및 프로토콜</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#182235;--muted:#627087;--line:#dce3ed;--blue:#2457c5;--shadow:0 5px 20px #1b2a4410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(120deg,#142b53,#2457c5);color:#fff;padding:30px 22px}header .wrap,main{max-width:1050px;margin:auto}h1{font-size:clamp(24px,4vw,34px);margin:0 0 7px}header p{margin:0;color:#e1eaff}
+main{padding:20px 16px 48px}.nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}.nav a{display:inline-block;text-decoration:none;color:#17458f;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:18px;margin:12px 0}
+h2{font-size:22px;margin:0 0 12px}.section-desc{color:var(--muted);margin:0 0 12px}.note{font-size:13px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f4f9}
+.footer{font-size:12px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+/* TCP protocol reference */
+.tcp-reference h3{font-size:17px;margin:22px 0 10px;color:#173c78}
+.tcp-overview{display:grid;grid-template-columns:1fr;gap:7px;margin:14px 0 20px}
+.tcp-band{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-radius:10px}
+.tcp-header-band{background:#e5efff;border:1px solid #a9c4f3;color:#163d7c}
+.tcp-data-band{background:#e7f6ed;border:1px solid #b6dfc5;color:#17613d}
+.tcp-band span{font-size:13px}
+.tcp-bit-diagram{display:grid;gap:3px;border:1px solid #cbd6e4;padding:7px;border-radius:10px;background:#f7f9fc}
+.tcp-bit-row{display:grid;gap:3px}
+.tcp-bit-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcp-bit-row.one{grid-template-columns:1fr}
+.tcp-bit-row.four{grid-template-columns:1fr 1fr 2fr 2fr}
+.tcp-bit-row>div{background:#dceafe;border:1px solid #b8ccef;border-radius:5px;padding:10px 7px;text-align:center;font-size:13px;font-weight:700;min-width:0}
+.tcp-bit-row strong{display:block;font-size:12px;color:#315b99;margin-top:3px}
+.tcp-bit-row.optional>div{background:#f0e8ff;border-color:#d7c3f3}
+.tcp-bit-row.data>div{background:#e3f5e9;border-color:#b7dfc4}
+.tcp-table{min-width:640px}
+.tcp-exam-note{margin-top:16px;padding:13px 16px;background:#eff7f2;border-left:4px solid #147d55;border-radius:8px}
+.tcp-exam-note ul{margin:8px 0 0;padding-left:20px}
+@media(max-width:600px){.tcp-band{align-items:flex-start;flex-direction:column;gap:2px}.tcp-bit-row>div{font-size:11px;padding:8px 3px}.tcp-bit-row strong{font-size:10px}.tcp-bit-row.four{grid-template-columns:1fr 1fr 1.5fr 1.5fr}}
+
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><div style="font-size:13px;opacity:.9">정보보안기사 필기 · 네트워크 보안 기초</div><h1>네트워크 기초 및 프로토콜</h1><p>네트워크 통신의 기본 구조와 주요 프로토콜을 이해하기 위한 학습 자료</p></div></header>
+<main>
+<nav class="nav"><a href="../index.html">← 메인 페이지</a><a href="./network-attacks.html">네트워크·시스템 공격 정리</a><a href="./port-scan.html">TCP 포트 스캔 정리</a></nav>
+<section id="tcp-protocol" class="panel tcp-reference">
+  <h2>TCP 프로토콜 구조 (TCP Segment)</h2>
+  <p class="section-desc">TCP는 전송 계층(4계층)에서 사용하는 연결 지향형 프로토콜입니다. TCP 세그먼트는 헤더와 데이터로 구성됩니다.</p>
+  <div class="tcp-overview">
+    <div class="tcp-band tcp-header-band"><strong>TCP Header</strong><span>최소 20바이트 · 최대 60바이트</span></div>
+    <div class="tcp-band tcp-data-band"><strong>Data</strong><span>실제 전송 데이터 (길이는 가변)</span></div>
+  </div>
+  <h3>TCP 헤더 비트 구조</h3>
+  <p class="note">기본 헤더는 32비트(4바이트) 단위로 표시합니다. 옵션이 없을 때 헤더 길이는 20바이트입니다.</p>
+  <div class="tcp-bit-diagram" role="img" aria-label="TCP 헤더 필드의 비트 구조">
+    <div class="tcp-bit-row two"><div>출발지 포트 번호<strong>16 bit</strong></div><div>목적지 포트 번호<strong>16 bit</strong></div></div>
+    <div class="tcp-bit-row one"><div>순서 번호 (Sequence Number) <strong>32 bit</strong></div></div>
+    <div class="tcp-bit-row one"><div>확인 응답 번호 (Acknowledgment Number) <strong>32 bit</strong></div></div>
+    <div class="tcp-bit-row four"><div>헤더 길이<strong>4 bit</strong></div><div>예약 / 확장<strong>4 bit*</strong></div><div>제어 플래그<strong>8 bit</strong></div><div>윈도우 크기<strong>16 bit</strong></div></div>
+    <div class="tcp-bit-row two"><div>체크섬 (Checksum)<strong>16 bit</strong></div><div>긴급 포인터 (Urgent Pointer)<strong>16 bit</strong></div></div>
+    <div class="tcp-bit-row one optional"><div>옵션 및 패딩 (Options + Padding) <strong>0~40 byte</strong></div></div>
+    <div class="tcp-bit-row one data"><div>데이터 (Data) <strong>가변 길이</strong></div></div>
+  </div>
+  <p class="note">* 예약/확장 필드와 플래그의 세부 비트 표기는 TCP 헤더 형식(RFC)에 따라 구분해 볼 수 있습니다. 위 그림은 주요 필드를 학습하기 위한 개략도입니다.</p>
+  <h3>TCP 헤더 주요 필드</h3>
+  <div class="tablewrap"><table class="tcp-table"><thead><tr><th>필드</th><th>크기</th><th>기능</th></tr></thead><tbody>
+    <tr><td>Source Port</td><td>16 bit</td><td>송신 측 애플리케이션의 포트 번호</td></tr>
+    <tr><td>Destination Port</td><td>16 bit</td><td>수신 측 애플리케이션의 포트 번호</td></tr>
+    <tr><td>Sequence Number</td><td>32 bit</td><td>전송 데이터의 순서를 나타내는 번호</td></tr>
+    <tr><td>Acknowledgment Number</td><td>32 bit</td><td>다음에 받기를 기대하는 바이트의 순서 번호</td></tr>
+    <tr><td>Data Offset</td><td>4 bit</td><td>TCP 헤더 길이를 32비트 워드 단위로 표시</td></tr>
+    <tr><td>Flags</td><td>기본 6개 중심</td><td>연결 설정·종료, 응답, 초기화 및 데이터 전달 제어</td></tr>
+    <tr><td>Window Size</td><td>16 bit</td><td>수신 측이 현재 받아들일 수 있는 데이터 양을 알림 (흐름 제어)</td></tr>
+    <tr><td>Checksum</td><td>16 bit</td><td>TCP 헤더와 데이터의 오류 검사</td></tr>
+    <tr><td>Urgent Pointer</td><td>16 bit</td><td>URG 플래그가 설정된 경우 긴급 데이터의 끝 위치를 표시</td></tr>
+    <tr><td>Options + Padding</td><td>0~40 byte</td><td>MSS, Window Scale, Timestamp 등의 옵션 및 정렬용 패딩</td></tr>
+  </tbody></table></div>
+  <h3>TCP 제어 플래그 6가지 (UAPRSF)</h3>
+  <div class="tablewrap"><table class="tcp-table"><thead><tr><th>약어</th><th>전체 이름</th><th>기능 및 시험 포인트</th></tr></thead><tbody>
+    <tr><td><strong>URG</strong></td><td>Urgent</td><td>긴급 포인터가 유효함을 나타냄</td></tr>
+    <tr><td><strong>ACK</strong></td><td>Acknowledgment</td><td>확인 응답 번호가 유효함을 나타냄</td></tr>
+    <tr><td><strong>PSH</strong></td><td>Push</td><td>수신 측에 데이터를 가능한 한 지체 없이 애플리케이션으로 전달하도록 요청</td></tr>
+    <tr><td><strong>RST</strong></td><td>Reset</td><td>연결을 즉시 초기화하거나 거부</td></tr>
+    <tr><td><strong>SYN</strong></td><td>Synchronize</td><td>연결 설정 및 초기 순서 번호 동기화</td></tr>
+    <tr><td><strong>FIN</strong></td><td>Finish</td><td>송신 측이 더 보낼 데이터가 없음을 알리고 정상 종료 절차 시작</td></tr>
+  </tbody></table></div>
+  <div class="tcp-exam-note"><strong>시험 핵심 암기</strong><ul>
+    <li>TCP 헤더: 최소 20바이트, 최대 60바이트</li>
+    <li>포트 번호: 각각 16비트</li><li>Sequence Number / Acknowledgment Number: 각각 32비트</li>
+    <li>UAPRSF = URG · ACK · PSH · RST · SYN · FIN</li>
+    <li>SYN은 연결 설정, FIN은 정상 종료, RST는 연결 초기화에 사용</li>
+  </ul></div>
+</section>
+<div class="footer">학습용 요약 자료입니다. TCP 헤더의 세부 비트 구성과 확장 플래그는 표준 버전에 따라 추가 설명이 필요할 수 있으며, 본 페이지는 정보보안기사 필기 학습을 위한 기본 구조를 중심으로 정리했습니다.</div>
+</main>
+</body>
+</html>
