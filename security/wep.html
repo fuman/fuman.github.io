@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="정보보안기사 시험 대비 WEP 무선랜 보안의 4가지 주요 취약점 정리">
+<title>WEP 취약점 4가지 | 정보보안기사</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--navy:#14213d;--red:#b42318;--soft:#eff6ff;--amber:#fff7ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}
+.hero{background:linear-gradient(135deg,#14213d,#1d4ed8);color:#fff;padding:46px 20px}.hero-inner,main{max-width:1000px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:800;color:#bfdbfe}.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:10px 0}.hero p{color:#dbeafe;max-width:760px;margin:0}
+main{padding:26px 18px 64px}.card,.toc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #0f172a08}.toc h2,.card h2{margin:0 0 12px;font-size:21px}.toc ul{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding-left:20px}.toc a{color:var(--blue);text-decoration:none}.toc a:hover{text-decoration:underline}
+h2{scroll-margin-top:15px}h3{font-size:17px;margin:20px 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.lead{font-size:17px}.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.callout{padding:14px 16px;border-radius:12px;background:var(--soft);border-left:4px solid var(--blue);margin:14px 0}.warning{background:var(--amber);border-left-color:#f59e0b}.danger{background:#fef2f2;border-left-color:#ef4444}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.mini strong{display:block;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#f1f5f9}tr:nth-child(even) td{background:#fafcff}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:11px 14px;text-align:center;min-width:125px}.arrow{font-size:20px;font-weight:900;color:var(--blue)}
+code{background:#eef2ff;color:#243b75;padding:2px 6px;border-radius:5px}.quiz{background:#f8fafc;border-radius:12px;padding:15px;margin:12px 0}.quiz summary{cursor:pointer;font-weight:800}.foot{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:640px){.hero{padding:36px 18px}.card,.toc{padding:17px}table{display:block;overflow-x:auto}th,td{min-width:110px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<div class="eyebrow">정보보안기사 · 무선 LAN 보안</div>
+<h1>WEP의 주요 취약점 4가지</h1>
+<p>WEP가 왜 안전하지 않은지 IV 재사용, RC4 키 스케줄링, CRC-32 무결성, 재전송 공격의 관점에서 이해합니다.</p>
+</div></header>
+<main>
+<nav class="toc" aria-label="목차"><h2>학습 목차</h2><ul>
+<li><a href="#overview">WEP 동작 개요</a></li><li><a href="#iv">① IV 길이와 재사용</a></li><li><a href="#rc4">② RC4/FMS 공격</a></li><li><a href="#crc">③ CRC-32 취약점</a></li><li><a href="#replay">④ 재전송 공격</a></li><li><a href="#summary">시험 핵심 정리</a></li><li><a href="#quiz">확인 문제</a></li>
+</ul></nav>
+
+<section class="card" id="overview">
+<h2>1. WEP 동작 개요</h2>
+<p class="lead"><strong>WEP(Wired Equivalent Privacy)</strong>는 초기 IEEE 802.11 무선 LAN에서 사용한 보안 방식입니다. RC4 스트림 암호를 이용해 데이터를 암호화하고, 무결성 확인에는 CRC-32 기반 ICV(Integrity Check Value)를 사용합니다.</p>
+<div class="flow"><div class="node"><strong>평문 + CRC-32</strong><br><small>데이터와 오류검사값</small></div><div class="arrow">→</div><div class="node"><strong>RC4 키 스트림</strong><br><small>24비트 IV + 비밀키</small></div><div class="arrow">→</div><div class="node"><strong>XOR 암호화</strong><br><small>암호문 생성</small></div></div>
+<div class="callout"><strong>핵심 구조:</strong> WEP는 패킷마다 24비트 IV를 사용하지만, IV가 짧고 암호학적으로 안전한 무결성 인증 방식이 아니어서 여러 공격에 취약합니다.</div>
+</section>
+
+<section class="card" id="iv">
+<span class="tag">취약점 ①</span><h2>2. IV 길이 부족 및 재사용</h2>
+<h3>IV란?</h3><p>IV(Initialization Vector, 초기화 벡터)는 RC4 키 스트림을 만들 때 비밀키와 함께 사용하는 값입니다. WEP의 IV 길이는 <strong>24비트</strong>로, 가능한 값은 2<sup>24</sup>개(약 1,677만 개)입니다.</p>
+<div class="grid"><div class="mini"><strong>IV 길이</strong>24비트</div><div class="mini"><strong>가능한 조합</strong>2<sup>24</sup>개</div><div class="mini"><strong>문제</strong>트래픽이 많아지면 IV가 반복될 가능성이 커짐</div></div>
+<h3>왜 위험한가?</h3><p>같은 비밀키에서 동일한 IV가 다시 사용되면 RC4 키 스트림이 재사용될 수 있습니다. 스트림 암호에서 같은 키 스트림으로 두 평문을 암호화하면 암호문끼리 XOR한 결과가 평문끼리 XOR한 결과와 같아져 정보가 노출될 수 있습니다.</p>
+<div class="flow"><div class="node">평문 A</div><div class="arrow">+</div><div class="node">동일 키 스트림</div><div class="arrow">→</div><div class="node">암호문 A</div></div>
+<div class="flow"><div class="node">평문 B</div><div class="arrow">+</div><div class="node">동일 키 스트림</div><div class="arrow">→</div><div class="node">암호문 B</div></div>
+<div class="callout warning"><strong>시험 포인트:</strong> WEP의 IV는 24비트로 짧다 → IV 충돌·재사용 가능 → 동일한 RC4 키 스트림 재사용 위험.</div>
+</section>
+
+<section class="card" id="rc4">
+<span class="tag">취약점 ②</span><h2>3. RC4 키 스케줄링 취약점과 FMS 공격</h2>
+<h3>RC4와 WEP의 문제</h3><p>WEP는 RC4를 사용하며, 패킷별 키를 만들기 위해 24비트 IV와 공유 비밀키를 결합합니다. 특정 IV 패턴에서는 RC4의 초기 키 스트림에 비밀키 정보가 통계적으로 드러날 수 있습니다.</p>
+<h3>FMS 공격이란?</h3><p><strong>FMS(Fluhrer, Mantin, Shamir) 공격</strong>은 RC4의 키 스케줄링 알고리즘(KSA)에서 나타나는 통계적 약점을 이용해 WEP 비밀키를 추정·복구하는 암호 분석 공격입니다.</p>
+<ol><li>공격자는 무선 네트워크에서 다수의 WEP 암호화 패킷을 수집합니다.</li><li>패킷에 포함된 IV와 암호문에서 통계적으로 유효한 정보를 분석합니다.</li><li>약한 IV(weak IV)와 RC4의 편향을 이용해 비밀키 바이트 후보를 추정합니다.</li><li>충분한 데이터를 분석해 WEP 공유키를 복구할 수 있습니다.</li></ol>
+<div class="callout danger"><strong>시험 포인트:</strong> FMS 공격 = WEP의 RC4 키 스케줄링 취약점 + 약한 IV를 이용한 키 복구 공격.</div>
+<p class="muted">FMS는 WEP 자체의 키 구성 방식과 RC4의 통계적 취약점을 결합한 공격입니다. 단순히 IV가 짧다는 사실 하나만을 뜻하지는 않습니다.</p>
+</section>
+
+<section class="card" id="crc">
+<span class="tag">취약점 ③</span><h2>4. CRC-32 무결성 검증의 한계</h2>
+<h3>CRC-32란?</h3><p>CRC(Cyclic Redundancy Check)는 데이터 전송 중 발생한 우발적인 오류를 검출하기 위한 체크섬입니다. WEP는 데이터에 CRC-32로 계산한 ICV를 붙인 뒤 함께 암호화합니다.</p>
+<h3>왜 보안에 취약한가?</h3><p>CRC-32는 암호학적 해시나 메시지 인증 코드(MAC)가 아닙니다. 데이터의 우발적 오류를 찾는 데 목적이 있으며, 공격자가 의도적으로 데이터를 변경했는지를 안전하게 인증하지 못합니다.</p>
+<ul><li>CRC는 선형적인 특성이 있어 데이터가 변경될 때 CRC 값의 변화도 계산할 수 있습니다.</li><li>공격자는 암호문과 ICV를 함께 조작해 수신 측의 CRC 검사를 통과시키는 변조를 시도할 수 있습니다.</li><li>따라서 CRC-32만으로는 데이터의 진정성과 무결성을 보장할 수 없습니다.</li></ul>
+<div class="callout warning"><strong>시험 포인트:</strong> CRC-32는 오류 검출용이지 암호학적 무결성 보장용이 아니다. WEP는 위·변조 공격에 취약하다.</div>
+</section>
+
+<section class="card" id="replay">
+<span class="tag">취약점 ④</span><h2>5. 재전송 공격(Replay Attack)</h2>
+<h3>재전송 공격이란?</h3><p>정상 통신에서 전송된 패킷을 공격자가 저장해 두었다가 나중에 다시 전송하여, 수신 시스템이 이를 정상적인 요청이나 데이터로 처리하도록 유도하는 공격입니다.</p>
+<div class="flow"><div class="node"><strong>① 정상 사용자</strong><br><small>정상 패킷 전송</small></div><div class="arrow">→</div><div class="node"><strong>② 공격자</strong><br><small>패킷 캡처·저장</small></div><div class="arrow">→</div><div class="node"><strong>③ 재전송</strong><br><small>저장 패킷 다시 전송</small></div></div>
+<p>WEP에는 패킷의 신선도(freshness)나 재전송 여부를 암호학적으로 보장하는 강력한 보호 기능이 부족합니다. 따라서 캡처한 유효 패킷을 다시 보내는 재전송 공격에 취약할 수 있습니다.</p>
+<div class="callout warning"><strong>시험 포인트:</strong> Replay Attack = 정상 패킷을 캡처한 후 재전송하여 정상 요청처럼 보이게 하는 공격.</div>
+</section>
+
+<section class="card" id="summary">
+<h2>6. 시험 직전 핵심 정리</h2>
+<table><thead><tr><th>취약점</th><th>원인</th><th>시험 키워드</th></tr></thead><tbody>
+<tr><td>IV 재사용</td><td>IV가 24비트로 짧음</td><td>IV 충돌, 키 스트림 재사용</td></tr>
+<tr><td>RC4 취약점</td><td>RC4 KSA의 통계적 약점과 WEP 키 구성</td><td>FMS 공격, Weak IV, 키 복구</td></tr>
+<tr><td>CRC-32</td><td>오류 검출용 체크섬으로 암호학적 인증 기능이 없음</td><td>무결성 취약, 데이터 변조</td></tr>
+<tr><td>재전송 공격</td><td>패킷 신선도 및 재전송 방지 기능 부족</td><td>패킷 캡처, Replay</td></tr>
+</tbody></table>
+<div class="callout"><strong>한 문장 암기:</strong> WEP는 24비트 IV와 RC4를 사용하고, CRC-32로 무결성을 확인하기 때문에 IV 재사용, FMS 키 복구, 데이터 변조, 재전송 공격에 취약하다.</div>
+<h3>WEP 보안의 개선 방향</h3><p>WEP는 사용을 중단하고 WPA2-AES(CCMP) 또는 WPA3 등 안전한 무선 보안 방식으로 전환해야 합니다. WPA2의 CCMP는 암호화와 무결성·인증을 함께 제공하는 방식입니다.</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>7. 확인 문제</h2>
+<details class="quiz"><summary>문제 1. WEP에서 사용하는 IV의 길이는?</summary><p><strong>정답: 24비트</strong></p><p>짧은 IV 공간으로 인해 IV가 반복될 가능성이 있습니다.</p></details>
+<details class="quiz"><summary>문제 2. WEP의 RC4 취약점을 이용해 비밀키를 복구하는 대표적인 공격은?</summary><p><strong>정답: FMS 공격</strong></p><p>RC4의 키 스케줄링 과정에서 발생하는 통계적 약점과 weak IV를 이용합니다.</p></details>
+<details class="quiz"><summary>문제 3. CRC-32가 암호학적 무결성 보장에 적합하지 않은 이유는?</summary><p><strong>정답: 오류 검출용 체크섬이므로 공격자의 의도적인 변조를 인증하지 못하기 때문</strong></p></details>
+<details class="quiz"><summary>문제 4. 정상 패킷을 캡처한 후 다시 전송하는 공격은?</summary><p><strong>정답: 재전송 공격(Replay Attack)</strong></p></details>
+<details class="quiz"><summary>문제 5. 다음 중 WEP의 취약점과 거리가 먼 것은?</summary><p><strong>정답 예시: 강력한 암호학적 메시지 인증 제공</strong>. WEP의 CRC-32는 이러한 인증 기능을 제공하지 않습니다.</p></details>
+</section>
+<div class="foot">정보보안기사 필기 · 무선 LAN 보안 학습 노트</div>
+</main></body></html>
