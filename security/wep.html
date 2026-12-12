@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="정보보안기사 시험 대비 WEP 무선랜 보안의 4가지 주요 취약점 정리">
-<title>WEP 취약점 4가지 | 정보보안기사</title>
+<title>무선 LAN 보안 | WEP · WPA · WPA2 · WPA3</title>
 <style>
 :root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--navy:#14213d;--red:#b42318;--soft:#eff6ff;--amber:#fff7ed}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}
@@ -22,12 +22,12 @@ code{background:#eef2ff;color:#243b75;padding:2px 6px;border-radius:5px}.quiz{ba
 <body>
 <header class="hero"><div class="hero-inner">
 <div class="eyebrow">정보보안기사 · 무선 LAN 보안</div>
-<h1>WEP의 주요 취약점 4가지</h1>
-<p>WEP가 왜 안전하지 않은지 IV 재사용, RC4 키 스케줄링, CRC-32 무결성, 재전송 공격의 관점에서 이해합니다.</p>
+<h1>무선 LAN 보안</h1>
+<p>WEP의 취약점부터 WPA, WPA2, WPA3의 개선 과정과 핵심 암호화 기술까지 정보보안기사 시험에 맞춰 정리합니다.</p>
 </div></header>
 <main>
 <nav class="toc" aria-label="목차"><h2>학습 목차</h2><ul>
-<li><a href="#overview">WEP 동작 개요</a></li><li><a href="#iv">① IV 길이와 재사용</a></li><li><a href="#rc4">② RC4/FMS 공격</a></li><li><a href="#crc">③ CRC-32 취약점</a></li><li><a href="#replay">④ 재전송 공격</a></li><li><a href="#summary">시험 핵심 정리</a></li><li><a href="#quiz">확인 문제</a></li>
+<li><a href="#overview">WEP 동작 개요</a></li><li><a href="#iv">① IV 길이와 재사용</a></li><li><a href="#rc4">② RC4/FMS 공격</a></li><li><a href="#crc">③ CRC-32 취약점</a></li><li><a href="#replay">④ 재전송 공격</a></li><li><a href="#summary">시험 핵심 정리</a></li><li><a href="#quiz">WEP 확인 문제</a></li><li><a href="#wpa">WPA</a></li><li><a href="#wpa2">WPA2</a></li><li><a href="#wpa3">WPA3</a></li><li><a href="#compare">보안 방식 비교</a></li><li><a href="#wireless-quiz">종합 확인 문제</a></li>
 </ul></nav>
 
 <section class="card" id="overview">
@@ -92,5 +92,91 @@ code{background:#eef2ff;color:#243b75;padding:2px 6px;border-radius:5px}.quiz{ba
 <details class="quiz"><summary>문제 4. 정상 패킷을 캡처한 후 다시 전송하는 공격은?</summary><p><strong>정답: 재전송 공격(Replay Attack)</strong></p></details>
 <details class="quiz"><summary>문제 5. 다음 중 WEP의 취약점과 거리가 먼 것은?</summary><p><strong>정답 예시: 강력한 암호학적 메시지 인증 제공</strong>. WEP의 CRC-32는 이러한 인증 기능을 제공하지 않습니다.</p></details>
 </section>
-<div class="foot">정보보안기사 필기 · 무선 LAN 보안 학습 노트</div>
+
+<section class="card" id="wpa">
+<span class="tag">WEP 개선</span><h2>8. WPA (Wi-Fi Protected Access)</h2>
+<p class="lead"><strong>WPA</strong>는 WEP의 취약점이 드러나면서 IEEE 802.11i 표준이 완성되기 전에 도입된 과도기적 무선 보안 방식입니다. 기존 장비와의 호환성을 고려하면서 WEP보다 안전한 키 관리와 암호화를 제공하도록 설계되었습니다.</p>
+<h3>핵심 기술: TKIP</h3>
+<ul>
+<li><strong>TKIP(Temporal Key Integrity Protocol)</strong>: 패킷마다 키를 다르게 만들고 키 혼합(key mixing), 메시지 무결성 검사 등을 적용해 WEP의 약점을 보완합니다.</li>
+<li><strong>MIC(Michael)</strong>: 데이터 변조를 탐지하기 위한 메시지 무결성 검사 기능입니다.</li>
+<li><strong>동적 키 관리</strong>: 정적 WEP 키를 계속 사용하는 문제를 개선하고 세션·패킷 단위의 키 변화를 지원합니다.</li>
+</ul>
+<div class="callout warning"><strong>시험 포인트:</strong> WPA = TKIP 중심. WEP의 RC4 기반 구조를 완전히 현대화한 방식은 아니며, TKIP도 현재는 안전한 선택으로 권장되지 않습니다.</div>
+<h3>WPA-Personal과 WPA-Enterprise</h3>
+<table><thead><tr><th>방식</th><th>인증 방식</th><th>주요 사용 환경</th></tr></thead><tbody>
+<tr><td>WPA-Personal</td><td>PSK(사전 공유 키) 기반</td><td>가정·소규모 사무실</td></tr>
+<tr><td>WPA-Enterprise</td><td>IEEE 802.1X/EAP 및 인증 서버(RADIUS 등)</td><td>기업·기관 무선 네트워크</td></tr>
+</tbody></table>
+</section>
+
+<section class="card" id="wpa2">
+<span class="tag">보안 강화</span><h2>9. WPA2 (Wi-Fi Protected Access 2)</h2>
+<p class="lead"><strong>WPA2</strong>는 IEEE 802.11i 보안 표준을 기반으로 한 무선 보안 방식입니다. WPA의 TKIP보다 강력한 암호화 방식인 AES 기반 CCMP를 사용합니다.</p>
+<h3>핵심 기술: AES-CCMP</h3>
+<ul>
+<li><strong>AES</strong>: 대칭키 블록 암호 알고리즘으로, WPA2에서 데이터 보호에 사용됩니다.</li>
+<li><strong>CCMP</strong>: Counter Mode with CBC-MAC Protocol의 약자입니다. AES를 이용해 기밀성뿐 아니라 무결성 및 데이터 출처 인증을 제공합니다.</li>
+<li><strong>4-Way Handshake</strong>: AP와 클라이언트가 세션 암호화에 사용할 키를 확인·생성하고 설치하는 절차입니다. 이미 공유한 인증 정보 등을 바탕으로 PTK를 도출합니다.</li>
+</ul>
+<h3>WPA2의 두 가지 운영 모드</h3>
+<table><thead><tr><th>방식</th><th>인증</th><th>특징</th></tr></thead><tbody>
+<tr><td>WPA2-Personal</td><td>PSK 또는 패스프레이즈</td><td>가정·소규모 네트워크에서 공유 암호 사용</td></tr>
+<tr><td>WPA2-Enterprise</td><td>802.1X/EAP</td><td>사용자별 인증, 일반적으로 RADIUS 인증 서버 연동</td></tr>
+</tbody></table>
+<div class="callout"><strong>시험 포인트:</strong> WPA2 = IEEE 802.11i 기반 + AES-CCMP. WPA의 TKIP와 구분해서 암기하세요.</div>
+<h3>주의할 점</h3>
+<p>WPA2도 구성과 구현에 따라 취약점이 발생할 수 있습니다. 대표적으로 4-Way Handshake 과정의 키 재설치 문제를 악용한 <strong>KRACK(Key Reinstallation Attack)</strong>이 알려져 있으며, 보안 패치와 올바른 설정이 중요합니다. 취약점이 있다고 해서 AES 자체가 깨졌다는 뜻은 아닙니다.</p>
+</section>
+
+<section class="card" id="wpa3">
+<span class="tag">최신 세대</span><h2>10. WPA3 (Wi-Fi Protected Access 3)</h2>
+<p class="lead"><strong>WPA3</strong>는 WPA2를 개선한 무선 보안 인증 체계로, 개인 네트워크의 암호 기반 인증을 강화하고 기업 네트워크의 보안 옵션도 강화했습니다.</p>
+<h3>핵심 기술: SAE</h3>
+<ul>
+<li><strong>SAE(Simultaneous Authentication of Equals)</strong>: WPA3-Personal에서 사용하는 암호 기반 인증 및 키 교환 방식입니다. Dragonfly 키 교환을 기반으로 오프라인 사전 대입 공격에 대한 저항성을 높입니다.</li>
+<li><strong>전방향 안전성(Forward Secrecy)</strong>: 장기 비밀번호가 나중에 노출되더라도 과거 세션 키 보호를 강화합니다.</li>
+<li><strong>강화된 암호화</strong>: WPA3-Personal은 AES-CCMP를 사용하며, WPA3-Enterprise에는 192비트 보안 강도 옵션이 제공됩니다.</li>
+<li><strong>Protected Management Frames(PMF)</strong>: 관리 프레임 보호를 필수화하여 특정 무선 관리 프레임 위조·변조 위험을 줄입니다.</li>
+</ul>
+<h3>WPA3-Personal과 WPA3-Enterprise</h3>
+<table><thead><tr><th>방식</th><th>주요 특징</th></tr></thead><tbody>
+<tr><td>WPA3-Personal</td><td>SAE 인증으로 기존 PSK 방식보다 암호 추측 공격에 강함</td></tr>
+<tr><td>WPA3-Enterprise</td><td>802.1X/EAP 기반 기업 인증, 선택 가능한 192비트 보안 모드</td></tr>
+</tbody></table>
+<div class="callout"><strong>시험 포인트:</strong> WPA3-Personal = SAE. WPA3는 관리 프레임 보호(PMF)를 강화하고, Enterprise에서는 192비트 보안 옵션을 제공합니다.</div>
+<p class="muted">WPA3의 실제 지원 기능은 AP·단말기·인증 모드에 따라 다를 수 있습니다. WPA3라고 해서 모든 환경에서 동일한 암호 조합을 쓰는 것은 아닙니다.</p>
+</section>
+
+<section class="card" id="compare">
+<h2>11. WEP · WPA · WPA2 · WPA3 비교</h2>
+<table><thead><tr><th>구분</th><th>WEP</th><th>WPA</th><th>WPA2</th><th>WPA3</th></tr></thead><tbody>
+<tr><td>기반·도입 배경</td><td>초기 802.11 보안</td><td>WEP 개선을 위한 과도기</td><td>IEEE 802.11i 기반</td><td>WPA2 보안 강화</td></tr>
+<tr><td>주요 암호 기술</td><td>RC4</td><td>TKIP(RC4 기반)</td><td>AES-CCMP</td><td>AES-CCMP 등</td></tr>
+<tr><td>인증·키 관리</td><td>정적 공유키 중심</td><td>PSK 또는 802.1X</td><td>PSK 또는 802.1X</td><td>Personal: SAE, Enterprise: 802.1X/EAP</td></tr>
+<tr><td>대표 특징</td><td>24비트 IV, CRC-32</td><td>패킷별 키 혼합, MIC</td><td>강력한 기밀성·무결성</td><td>암호 기반 인증 강화, PMF 필수</td></tr>
+<tr><td>보안 수준</td><td>취약, 사용 금지</td><td>구식, 사용 지양</td><td>안전한 설정·패치 필요</td><td>가장 최신 세대, 우선 고려</td></tr>
+</tbody></table>
+<div class="callout warning"><strong>암기 흐름:</strong> WEP(RC4) → WPA(TKIP) → WPA2(AES-CCMP) → WPA3(SAE, 강화된 관리 프레임 보호).</div>
+<h3>혼동하기 쉬운 용어</h3>
+<div class="grid">
+<div class="mini"><strong>TKIP</strong>WPA에서 WEP의 키 관리·무결성 문제를 보완하기 위해 사용한 프로토콜</div>
+<div class="mini"><strong>CCMP</strong>WPA2의 대표 암호화·무결성 보호 방식. AES 기반</div>
+<div class="mini"><strong>PSK</strong>사전 공유 키. Personal 모드에서 사용</div>
+<div class="mini"><strong>SAE</strong>WPA3-Personal의 암호 기반 인증·키 교환 방식</div>
+<div class="mini"><strong>802.1X/EAP</strong>Enterprise 환경에서 사용자·단말을 인증하는 프레임워크</div>
+<div class="mini"><strong>PMF</strong>무선 관리 프레임을 보호하는 기능. WPA3에서 필수</div>
+</div>
+</section>
+
+<section class="card" id="wireless-quiz">
+<h2>12. WPA 계열 확인 문제</h2>
+<details class="quiz"><summary>문제 1. WPA에서 WEP를 개선하기 위해 사용한 대표 프로토콜은?</summary><p><strong>정답: TKIP</strong></p></details>
+<details class="quiz"><summary>문제 2. WPA2에서 대표적으로 사용하는 AES 기반 암호화·무결성 보호 방식은?</summary><p><strong>정답: CCMP</strong></p><p>CCMP는 AES를 기반으로 기밀성과 무결성·인증을 제공합니다.</p></details>
+<details class="quiz"><summary>문제 3. WPA3-Personal에서 사용하는 인증 방식은?</summary><p><strong>정답: SAE</strong></p><p>Simultaneous Authentication of Equals의 약자입니다.</p></details>
+<details class="quiz"><summary>문제 4. WPA2의 4-Way Handshake 키 재설치 취약점으로 알려진 공격은?</summary><p><strong>정답: KRACK</strong></p></details>
+<details class="quiz"><summary>문제 5. WPA3에서 무선 관리 프레임 보호와 관련된 기능은?</summary><p><strong>정답: PMF(Protected Management Frames)</strong></p></details>
+<details class="quiz"><summary>문제 6. WPA-Enterprise와 WPA-Personal의 가장 큰 차이는?</summary><p><strong>정답: Enterprise는 802.1X/EAP 기반의 개별 인증을 사용하고, Personal은 PSK 기반의 공유 암호를 사용합니다.</strong></p></details>
+</section>
+\n<div class="foot">정보보안기사 필기 · 무선 LAN 보안 학습 노트</div>
 </main></body></html>
