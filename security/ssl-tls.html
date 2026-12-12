@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="정보보안기사 시험 대비 SSL/TLS, DTLS, 핸드셰이크, RTT 및 주요 취약점 공격 정리">
+<title>SSL/TLS 보안 | 정보보안기사</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--navy:#14213d;--red:#b42318;--soft:#eff6ff;--amber:#fff7ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}
+.hero{background:linear-gradient(135deg,#14213d,#1d4ed8);color:#fff;padding:44px 20px}.hero-inner,main{max-width:1000px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:800;color:#bfdbfe}.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:10px 0}.hero p{color:#dbeafe;max-width:780px;margin:0}
+main{padding:26px 18px 64px}.card,.toc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #0f172a08}
+.toc h2,.card h2{margin:0 0 12px;font-size:21px}.toc ul{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding-left:20px}.toc a{color:var(--blue);text-decoration:none}.toc a:hover{text-decoration:underline}
+h2{scroll-margin-top:15px}h3{font-size:17px;margin:20px 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.lead{font-size:17px}.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.callout{padding:14px 16px;border-radius:12px;background:var(--soft);border-left:4px solid var(--blue);margin:14px 0}.warning{background:var(--amber);border-left-color:#f59e0b}.danger{background:#fef2f2;border-left-color:#ef4444}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.mini strong{display:block;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#f1f5f9}tr:nth-child(even) td{background:#fafcff}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:11px 14px;text-align:center;min-width:125px}.arrow{font-size:20px;font-weight:900;color:var(--blue)}
+.quiz{background:#f8fafc;border-radius:12px;padding:15px;margin:12px 0}.quiz summary{cursor:pointer;font-weight:800}.foot{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+code{background:#eef2ff;color:#243b75;padding:2px 6px;border-radius:5px}
+@media(max-width:640px){.hero{padding:36px 18px}.card,.toc{padding:17px}table{display:block;overflow-x:auto}th,td{min-width:110px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<div class="eyebrow">정보보안기사 · 네트워크 보안</div>
+<h1>SSL / TLS 보안</h1>
+<p>SSL과 TLS의 개념, 프로토콜 구조, TLS 1.2 핸드셰이크, TLS 1.3의 RTT, DTLS 및 대표 취약점 공격을 시험 관점에서 정리합니다.</p>
+</div></header>
+<main>
+<nav class="toc" aria-label="목차"><h2>학습 목차</h2><ul>
+<li><a href="#overview">SSL/TLS 개요</a></li><li><a href="#services">보안 서비스</a></li><li><a href="#architecture">프로토콜 구조</a></li><li><a href="#handshake">TLS 1.2 핸드셰이크</a></li><li><a href="#keyexchange">키 교환과 인증서</a></li><li><a href="#rtt">RTT 비교</a></li><li><a href="#dtls">DTLS</a></li><li><a href="#attacks">취약점 공격 5가지</a></li><li><a href="#summary">시험 핵심 정리</a></li><li><a href="#quiz">확인 문제</a></li>
+</ul></nav>
+
+<section class="card" id="overview">
+<h2>1. SSL과 TLS 개요</h2>
+<p class="lead"><strong>SSL(Secure Sockets Layer)</strong>은 넷스케이프가 개발한 과거의 보안 프로토콜이며, 취약점으로 인해 현재는 사용하지 않습니다. <strong>TLS(Transport Layer Security)</strong>는 SSL의 후속 표준입니다.</p>
+<div class="grid">
+<div class="mini"><strong>HTTP</strong>기본 포트 80. 평문 통신</div>
+<div class="mini"><strong>HTTPS</strong>HTTP over TLS. 기본 포트 443</div>
+<div class="mini"><strong>SSL</strong>SSL 2.0/3.0은 폐기된 구형 프로토콜</div>
+<div class="mini"><strong>TLS</strong>TLS 1.0/1.1은 폐기 권고, TLS 1.2/1.3 사용</div>
+</div>
+<div class="callout"><strong>핵심:</strong> HTTPS는 HTTP 데이터를 TLS로 보호하는 통신 방식입니다. TLS는 TCP 위에서 동작하는 것이 일반적이며, UDP 환경에는 DTLS를 사용합니다.</div>
+</section>
+
+<section class="card" id="services">
+<h2>2. SSL/TLS가 제공하는 보안 서비스</h2>
+<table><thead><tr><th>보안 서비스</th><th>설명</th><th>구현 개념</th></tr></thead><tbody>
+<tr><td>기밀성</td><td>통신 내용을 제3자가 알아볼 수 없도록 보호</td><td>AES-GCM, ChaCha20-Poly1305 등 대칭키 암호</td></tr>
+<tr><td>무결성</td><td>전송 중 데이터가 변조되지 않았는지 확인</td><td>MAC 또는 AEAD 인증 태그</td></tr>
+<tr><td>인증</td><td>접속한 서버의 신원을 확인하고, 선택적으로 클라이언트도 인증</td><td>디지털 인증서, 공개키 서명</td></tr>
+</tbody></table>
+<div class="callout warning"><strong>시험 주의:</strong> 일부 교재는 부인방지를 보안 서비스 목록에 포함하기도 하지만, 일반적인 TLS 통신 자체가 전자서명 기반의 부인방지를 항상 제공하는 것은 아닙니다.</div>
+</section>
+
+<section class="card" id="architecture">
+<h2>3. SSL/TLS 프로토콜 구조</h2>
+<p>Record Protocol은 상위 데이터를 레코드 단위로 처리하고 보호하여 전송하는 기반 계층입니다. 그 위에서 핸드셰이크, 경고, 애플리케이션 데이터 등이 전달됩니다.</p>
+<div class="flow"><div class="node"><strong>Application Protocol</strong><br><small>HTTP 등</small></div><div class="arrow">↓</div><div class="node"><strong>Handshake</strong><br><small>협상·인증·키 설정</small></div><div class="node"><strong>Alert</strong><br><small>오류·종료 알림</small></div><div class="node"><strong>Application Data</strong><br><small>실제 통신 데이터</small></div><div class="node"><strong>Change Cipher Spec</strong><br><small>암호 설정 전환 관련</small></div><div class="arrow">↓</div><div class="node"><strong>Record Protocol</strong><br><small>분할·보호·암호화</small></div><div class="arrow">↓</div><div class="node"><strong>TCP</strong></div></div>
+<h3>하위 프로토콜의 역할</h3>
+<table><thead><tr><th>프로토콜</th><th>역할</th></tr></thead><tbody>
+<tr><td>Handshake</td><td>TLS 버전·암호군 협상, 서버 인증, 키 교환 및 세션 설정</td></tr>
+<tr><td>Change Cipher Spec</td><td>TLS 1.2에서 협상한 암호화 설정을 적용하겠다는 신호</td></tr>
+<tr><td>Alert</td><td>오류 알림 및 연결 종료 통지</td></tr>
+<tr><td>Application Data</td><td>HTTP 등 실제 응용 데이터를 전달</td></tr>
+<tr><td>Record</td><td>상위 데이터를 레코드로 구성하고 암호화·무결성 보호</td></tr>
+</tbody></table>
+<div class="callout warning"><strong>TLS 1.3 차이:</strong> TLS 1.3에서는 Change Cipher Spec이 호환 목적으로만 제한적으로 나타날 수 있으며, 실제 암호화 전환은 TLS 1.2와 다릅니다. TLS 1.3에는 ServerHelloDone 메시지가 없고 압축 기능도 지원하지 않습니다.</div>
+</section>
+
+<section class="card" id="handshake">
+<h2>4. TLS 1.2 전체 핸드셰이크 과정</h2>
+<p class="lead">클라이언트와 서버가 사용할 암호 방식과 키를 협상하고, 서버 인증을 수행한 뒤 암호화 통신을 시작하는 절차입니다.</p>
+<div class="flow"><div class="node"><strong>Client</strong><br><small>브라우저</small></div><div class="node"><strong>Server</strong><br><small>웹 서버</small></div></div>
+<table><thead><tr><th>순서</th><th>메시지</th><th>방향</th><th>주요 내용</th></tr></thead><tbody>
+<tr><td>1</td><td>Client Hello</td><td>클라이언트 → 서버</td><td>지원 TLS 버전, 암호군, Client Random 등 전달</td></tr>
+<tr><td>2</td><td>Server Hello</td><td>서버 → 클라이언트</td><td>사용할 TLS 버전·암호군 선택, Server Random 전달</td></tr>
+<tr><td>3</td><td>Certificate</td><td>서버 → 클라이언트</td><td>서버 인증서 전달</td></tr>
+<tr><td>4</td><td>Server Key Exchange</td><td>서버 → 클라이언트</td><td>필요한 키 교환 파라미터 전달. 예: ECDHE</td></tr>
+<tr><td>5</td><td>Server Hello Done</td><td>서버 → 클라이언트</td><td>서버의 초기 협상 메시지 종료 표시</td></tr>
+<tr><td>6</td><td>Client Key Exchange</td><td>클라이언트 → 서버</td><td>키 교환 정보 전달</td></tr>
+<tr><td>7</td><td>Change Cipher Spec</td><td>클라이언트 → 서버</td><td>이후 송신 데이터에 협상한 암호 설정 적용</td></tr>
+<tr><td>8</td><td>Finished</td><td>클라이언트 → 서버</td><td>핸드셰이크 메시지 검증</td></tr>
+<tr><td>9</td><td>Change Cipher Spec</td><td>서버 → 클라이언트</td><td>서버도 협상한 암호 설정 적용</td></tr>
+<tr><td>10</td><td>Finished</td><td>서버 → 클라이언트</td><td>서버 측 핸드셰이크 검증 완료</td></tr>
+</tbody></table>
+<div class="flow"><div class="node">Client Hello</div><div class="arrow">→</div><div class="node">Server Hello<br>Certificate<br>Key Exchange<br>Hello Done</div><div class="arrow">→</div><div class="node">Client Key Exchange<br>CCS + Finished</div><div class="arrow">→</div><div class="node">Server CCS + Finished</div><div class="arrow">→</div><div class="node"><strong>암호화 데이터 통신</strong></div></div>
+<div class="callout warning"><strong>주의:</strong> 위 표는 TLS 1.2의 대표적인 전체 핸드셰이크 흐름입니다. 선택한 암호군과 인증 방식에 따라 Server Key Exchange 등 일부 메시지는 생략되거나 추가될 수 있습니다.</div>
+</section>
+
+<section class="card" id="keyexchange">
+<h2>5. 인증서와 키 교환의 차이</h2>
+<h3>인증서의 역할</h3><p>서버 인증서는 서버의 신원과 공개키를 연결해 줍니다. 클라이언트는 인증서의 발급자, 유효기간, 도메인 이름, 서명 등을 검증하여 접속한 서버가 올바른 서버인지 확인합니다.</p>
+<h3>키 교환 방식</h3>
+<table><thead><tr><th>방식</th><th>동작 개념</th><th>핵심</th></tr></thead><tbody>
+<tr><td>RSA 키 교환(TLS 1.2 등)</td><td>클라이언트가 Pre-Master Secret을 서버 공개키로 암호화해 전달</td><td>서버 개인키로 복호화</td></tr>
+<tr><td>ECDHE</td><td>양측이 임시 공개값을 교환하고 각자 동일한 공유 비밀값 계산</td><td>세션키 자체를 네트워크로 보내지 않음, 전방향 안전성 제공 가능</td></tr>
+</tbody></table>
+<div class="callout"><strong>구분해서 암기:</strong> 인증서는 서버 신원 확인, 키 교환은 통신에 사용할 공유 비밀값을 만드는 과정, 세션키는 실제 데이터 암호화에 사용합니다.</div>
+<p>TLS 1.3에서는 RSA 키 교환을 지원하지 않으며 (인증서 서명 알고리즘으로 RSA를 사용하는 것과는 별개), (EC)DHE 또는 PSK 기반 키 설정을 사용합니다.</p>
+<h3>Finished 메시지</h3><p>Finished는 핸드셰이크 과정에서 교환한 메시지들의 무결성과 협상 결과를 검증합니다. 상대방이 같은 키와 동일한 핸드셰이크 내용을 기반으로 통신을 설정했는지 확인하는 중요한 단계입니다.</p>
+</section>
+
+<section class="card" id="rtt">
+<h2>6. TLS 1.2와 TLS 1.3의 RTT 차이</h2>
+<p><strong>RTT(Round Trip Time)</strong>는 클라이언트가 서버로 데이터를 보내고 응답을 받을 때까지의 왕복 시간입니다. 핸드셰이크에서 왕복 통신이 몇 번 필요한지 나타낼 때 사용합니다.</p>
+<table><thead><tr><th>구분</th><th>일반적인 핸드셰이크 RTT</th><th>설명</th></tr></thead><tbody>
+<tr><td>TLS 1.2 신규 연결</td><td><strong>2-RTT</strong></td><td>일반적인 전체 핸드셰이크에 왕복 2회 필요</td></tr>
+<tr><td>TLS 1.3 신규 연결</td><td><strong>1-RTT</strong></td><td>핸드셰이크 왕복을 줄여 연결 설정 속도 개선</td></tr>
+<tr><td>TLS 1.3 세션 재개</td><td><strong>0-RTT 가능</strong></td><td>PSK 기반 재개에서 서버 응답 전 Early Data 전송 가능</td></tr>
+</tbody></table>
+<div class="grid"><div class="mini"><strong>0-RTT</strong>서버 응답을 기다리지 않고 초기 데이터 전송</div><div class="mini"><strong>1-RTT</strong>왕복 1회로 신규 TLS 1.3 핸드셰이크</div><div class="mini"><strong>2-RTT</strong>일반적인 TLS 1.2 전체 핸드셰이크</div></div>
+<div class="callout danger"><strong>0-RTT 주의:</strong> Early Data는 재전송(Replay) 위험이 있습니다. 결제·송금 등 중복 실행 시 문제가 되는 작업이나 비멱등 요청에는 신중하게 적용해야 합니다.</div>
+<p class="muted">RTT는 TLS 핸드셰이크의 왕복 횟수입니다. TCP 3-way handshake까지 포함한 전체 연결 설정 시간과 혼동하지 마세요. TLS 1.2도 세션 재개 등 변형된 절차에서는 왕복 횟수가 달라질 수 있습니다.</p>
+</section>
+
+<section class="card" id="dtls">
+<h2>7. DTLS란?</h2>
+<p class="lead"><strong>DTLS(Datagram Transport Layer Security)</strong>는 UDP와 같은 데이터그램 전송 환경에서 TLS와 유사한 보안 기능을 제공하는 프로토콜입니다.</p>
+<table><thead><tr><th>구분</th><th>TLS</th><th>DTLS</th></tr></thead><tbody>
+<tr><td>전송 계층</td><td>일반적으로 TCP</td><td>UDP 등 데이터그램 기반</td></tr>
+<tr><td>전송 특성</td><td>신뢰성·순서 보장 기능을 TCP가 제공</td><td>패킷 손실·순서 변경 가능</td></tr>
+<tr><td>처리 방식</td><td>TCP 스트림 위에서 동작</td><td>재전송 및 순서 관련 처리를 별도로 고려</td></tr>
+<tr><td>활용 예</td><td>HTTPS, 보안 웹 통신</td><td>실시간 음성·영상, IoT 통신 등</td></tr>
+</tbody></table>
+<div class="callout"><strong>암기:</strong> TLS = TCP 기반 보안, DTLS = UDP 기반 데이터그램 보안. DTLS는 UDP의 패킷 손실·순서 변경 특성을 고려합니다.</div>
+</section>
+
+<section class="card" id="attacks">
+<h2>8. SSL/TLS 관련 대표 취약점 공격 5가지</h2>
+<p>각 공격은 취약한 프로토콜 버전, 암호 방식 또는 구현 기능이 서로 다릅니다. 공격 이름과 핵심 키워드를 연결해서 암기하세요.</p>
+<div class="mini">
+<span class="tag">① POODLE</span><h3>SSL 3.0의 CBC 패딩 취약점</h3>
+<p><strong>POODLE</strong>은 Padding Oracle On Downgraded Legacy Encryption의 약자입니다. SSL 3.0의 CBC 패딩 처리 취약점을 악용하며, 다운그레이드 유도와 연관됩니다.</p>
+<p><strong>암기:</strong> POODLE = SSL 3.0 + CBC 패딩</p>
+</div>
+<div class="mini">
+<span class="tag">② BEAST</span><h3>TLS 1.0의 CBC 모드 취약점</h3>
+<p><strong>BEAST</strong>는 Browser Exploit Against SSL/TLS의 약자입니다. TLS 1.0 CBC 모드에서 예측 가능한 IV(초기화 벡터)를 악용해 평문 정보를 추측하는 공격입니다.</p>
+<p><strong>암기:</strong> BEAST = TLS 1.0 + CBC + 예측 가능한 IV</p>
+</div>
+<div class="mini">
+<span class="tag">③ Heartbleed</span><h3>OpenSSL Heartbeat 구현 취약점</h3>
+<p>Heartbeat 확장 기능에서 길이 검증이 제대로 되지 않는 문제를 악용하여 서버 메모리 일부를 읽어내는 취약점입니다. 비밀번호, 세션 정보, 개인키 등 민감정보가 유출될 수 있습니다.</p>
+<p><strong>암기:</strong> Heartbleed = OpenSSL + 메모리 정보 유출</p>
+</div>
+<div class="mini">
+<span class="tag">④ CRIME</span><h3>TLS 압축을 이용한 정보 유출</h3>
+<p><strong>CRIME</strong>은 Compression Ratio Info-leak Made Easy의 약자입니다. TLS 압축 기능을 악용하고 압축 결과의 크기를 관찰하여 쿠키 등의 비밀정보를 추측하는 공격입니다.</p>
+<p><strong>암기:</strong> CRIME = TLS 압축 + 압축 길이 분석</p>
+</div>
+<div class="mini">
+<span class="tag">⑤ BREACH</span><h3>HTTP 응답 압축을 이용한 정보 유출</h3>
+<p><strong>BREACH</strong>는 Browser Reconnaissance and Exfiltration via Adaptive Compression of Hypertext의 약자입니다. TLS로 보호되는 HTTP 응답 본문 압축의 크기 변화를 분석하여 CSRF 토큰 등의 비밀정보를 추측합니다.</p>
+<p><strong>암기:</strong> BREACH = HTTP 압축 + 응답 크기 분석</p>
+</div>
+<table><thead><tr><th>공격</th><th>대상·취약점</th><th>대표 키워드</th></tr></thead><tbody>
+<tr><td>POODLE</td><td>SSL 3.0</td><td>CBC 패딩 처리</td></tr>
+<tr><td>BEAST</td><td>TLS 1.0</td><td>CBC의 예측 가능한 IV</td></tr>
+<tr><td>Heartbleed</td><td>OpenSSL</td><td>Heartbeat, 메모리 유출</td></tr>
+<tr><td>CRIME</td><td>TLS 압축</td><td>압축 길이, 쿠키 정보 유출</td></tr>
+<tr><td>BREACH</td><td>HTTP 압축</td><td>응답 크기, CSRF 토큰 추측</td></tr>
+</tbody></table>
+<div class="callout warning"><strong>정확한 구분:</strong> Heartbleed는 TLS 프로토콜 자체의 암호 알고리즘 결함이 아니라 OpenSSL의 Heartbeat 구현 취약점입니다. CRIME은 TLS 압축, BREACH는 HTTP 응답 압축을 대상으로 합니다.</div>
+</section>
+
+<section class="card" id="summary">
+<h2>9. 시험 직전 최종 암기</h2>
+<table><thead><tr><th>키워드</th><th>정답·핵심 내용</th></tr></thead><tbody>
+<tr><td>HTTPS</td><td>HTTP over TLS, 기본 포트 443</td></tr>
+<tr><td>TLS 구조</td><td>Handshake, Change Cipher Spec, Alert, Application Data + Record</td></tr>
+<tr><td>TLS 1.2 핸드셰이크</td><td>Client Hello → Server Hello/Certificate → Key Exchange → CCS/Finished</td></tr>
+<tr><td>TLS 1.3</td><td>신규 연결 1-RTT, 세션 재개 시 0-RTT 가능</td></tr>
+<tr><td>DTLS</td><td>UDP 기반 데이터그램 보안</td></tr>
+<tr><td>POODLE</td><td>SSL 3.0, CBC 패딩</td></tr>
+<tr><td>BEAST</td><td>TLS 1.0, CBC 예측 가능한 IV</td></tr>
+<tr><td>Heartbleed</td><td>OpenSSL, 메모리 정보 유출</td></tr>
+<tr><td>CRIME</td><td>TLS 압축</td></tr>
+<tr><td>BREACH</td><td>HTTP 응답 압축</td></tr>
+</tbody></table>
+<div class="callout"><strong>한 줄 암기:</strong> POODLE은 SSL 3.0 패딩, BEAST는 TLS 1.0 IV, Heartbleed는 OpenSSL 메모리, CRIME은 TLS 압축, BREACH는 HTTP 압축.</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>10. 정보보안기사 확인 문제</h2>
+<details class="quiz"><summary>문제 1. SSL 3.0의 CBC 패딩 취약점을 이용하는 공격은?</summary><p><strong>정답: POODLE</strong></p></details>
+<details class="quiz"><summary>문제 2. TLS 1.0의 CBC 모드에서 예측 가능한 IV를 악용하는 공격은?</summary><p><strong>정답: BEAST</strong></p></details>
+<details class="quiz"><summary>문제 3. OpenSSL Heartbeat 취약점을 이용해 서버 메모리 정보를 유출하는 공격은?</summary><p><strong>정답: Heartbleed</strong></p></details>
+<details class="quiz"><summary>문제 4. TLS 압축을 악용하는 공격은?</summary><p><strong>정답: CRIME</strong></p></details>
+<details class="quiz"><summary>문제 5. HTTP 응답 압축을 악용하는 공격은?</summary><p><strong>정답: BREACH</strong></p></details>
+<details class="quiz"><summary>문제 6. 일반적인 신규 연결에서 TLS 1.2와 TLS 1.3의 핸드셰이크 RTT는?</summary><p><strong>정답: TLS 1.2는 2-RTT, TLS 1.3은 1-RTT</strong></p></details>
+<details class="quiz"><summary>문제 7. UDP 기반 환경에서 TLS와 유사한 보안을 제공하는 프로토콜은?</summary><p><strong>정답: DTLS</strong></p></details>
+<details class="quiz"><summary>문제 8. TLS 1.3의 0-RTT Early Data에서 주의해야 할 대표 위험은?</summary><p><strong>정답: Replay 공격(재전송 공격)</strong></p></details>
+</section>
+
+<div class="foot">정보보안기사 필기 · SSL/TLS 보안 학습 노트</div>
+</main></body></html>
