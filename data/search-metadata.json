@@ -1,0 +1,145 @@
+{
+  "security/network-basics.html": {
+    "category": "시스템 및 네트워크 보안 특성 파악",
+    "keywords": [
+      "TCP",
+      "UDP",
+      "IP",
+      "ICMP",
+      "OSI",
+      "TCP 헤더",
+      "UAPRSF",
+      "프로토콜",
+      "네트워크 계층"
+    ]
+  },
+  "security/routing-igp-egp.html": {
+    "category": "시스템 및 네트워크 보안 특성 파악",
+    "keywords": [
+      "라우팅",
+      "정적 라우팅",
+      "동적 라우팅",
+      "IGP",
+      "EGP",
+      "RIP",
+      "OSPF",
+      "EIGRP",
+      "BGP",
+      "IS-IS"
+    ]
+  },
+  "security/vpn-ipsec.html": {
+    "category": "시스템 및 네트워크 보안 특성 파악",
+    "keywords": [
+      "VPN",
+      "NAT",
+      "VLAN",
+      "IPsec",
+      "AH",
+      "ESP",
+      "터널링",
+      "전송 모드",
+      "보안 서비스"
+    ]
+  },
+  "security/wep.html": {
+    "category": "시스템 및 네트워크 보안 특성 파악",
+    "keywords": [
+      "WEP",
+      "WPA",
+      "WPA2",
+      "WPA3",
+      "무선랜",
+      "RC4",
+      "IV",
+      "FMS 공격",
+      "CRC-32"
+    ]
+  },
+  "security/ssl-tls.html": {
+    "category": "시스템 및 네트워크 보안 특성 파악",
+    "keywords": [
+      "SSL",
+      "TLS",
+      "DTLS",
+      "핸드셰이크",
+      "0-RTT",
+      "1-RTT",
+      "2-RTT",
+      "BEAST",
+      "POODLE",
+      "Heartbleed",
+      "CRIME",
+      "BREACH"
+    ]
+  },
+  "security/dns.html": {
+    "category": "시스템 및 네트워크 보안 특성 파악",
+    "keywords": [
+      "DNS",
+      "Zone",
+      "Zone Transfer",
+      "AXFR",
+      "IXFR",
+      "SOA",
+      "NS",
+      "A 레코드",
+      "MX",
+      "TXT",
+      "DNS 증폭 공격",
+      "DNS 반사 공격",
+      "DRDoS",
+      "ANY"
+    ]
+  },
+  "security/port-scan.html": {
+    "category": "취약점 점검 및 보완",
+    "keywords": [
+      "포트 스캔",
+      "TCP Connect",
+      "SYN Scan",
+      "FIN Scan",
+      "NULL Scan",
+      "Xmas Scan",
+      "ACK Scan",
+      "Nmap",
+      "RST",
+      "RST+ACK"
+    ]
+  },
+  "security/network-attacks.html": {
+    "category": "보안 로그 수집·분석 및 침해 대응",
+    "keywords": [
+      "스니핑",
+      "스푸핑",
+      "세션 하이재킹",
+      "DoS",
+      "DDoS",
+      "Smurf",
+      "LAND",
+      "Teardrop",
+      "Fragment Overlap",
+      "DNS 증폭",
+      "Memcached 증폭",
+      "IDS",
+      "Snort"
+    ]
+  },
+  "security/http-status-codes.html": {
+    "category": "시스템 및 네트워크 보안 특성 파악",
+    "keywords": [
+      "HTTP",
+      "상태 코드",
+      "1xx",
+      "2xx",
+      "3xx",
+      "4xx",
+      "5xx",
+      "401",
+      "403",
+      "502",
+      "504",
+      "웹 응답"
+    ]
+  }
+}
