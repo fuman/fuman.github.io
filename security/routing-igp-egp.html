@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="정보보안기사 시험 대비 정적·동적 라우팅, IGP, EGP, RIP, OSPF, EIGRP, IS-IS, BGP 학습 자료">
+<title>정보보안기사 | 라우팅 · IGP · EGP</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#182235;--muted:#627087;--line:#dce3ed;--blue:#2457c5;--shadow:0 5px 20px #1b2a4410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(120deg,#142b53,#2457c5);color:#fff;padding:30px 22px}header .wrap,main{max-width:1050px;margin:auto}h1{font-size:clamp(24px,4vw,34px);margin:0 0 7px}header p{margin:0;color:#e1eaff}
+main{padding:20px 16px 48px}.nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}.nav a{display:inline-block;text-decoration:none;color:#17458f;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:18px;margin:12px 0}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:22px 0 9px;color:#173c78}.desc{color:var(--muted);margin:0 0 12px}.note{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{padding:15px;border:1px solid var(--line);border-radius:12px;background:#f9fbff}.tile strong{display:block;font-size:18px;color:#173c78}.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;background:#e5efff;color:#17458f;margin:3px 3px 3px 0}.tag.green{background:#e4f5eb;color:#17613d}.tag.purple{background:#f0e8ff;color:#6841a5}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f4f9}
+.callout{margin-top:14px;padding:13px 16px;background:#eff7f2;border-left:4px solid #147d55;border-radius:8px}.callout.blue{background:#eff5ff;border-color:#2457c5}.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}.flow div{background:#e5efff;border:1px solid #b8ccef;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700}.flow span{font-weight:800;color:#627087}
+.footer{font-size:12px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:600px){.panel{padding:14px}.flow{gap:5px}.flow div{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div style="font-size:13px;opacity:.9">정보보안기사 필기 · 네트워크 보안</div><h1>라우팅 · IGP · EGP</h1><p>경로 설정 방식부터 AS 내부·외부 라우팅 프로토콜까지 정리</p></div></header>
+<main>
+<nav class="nav"><a href="../index.html">← 메인 페이지</a><a href="./network-basics.html">네트워크 기초 및 프로토콜</a><a href="./network-attacks.html">네트워크·시스템 공격</a></nav>
+<section class="panel">
+<h2>1. 라우팅(Routing)이란?</h2>
+<p class="desc">라우팅은 라우터가 목적지 IP 네트워크까지 데이터를 전달하기 위해 경로를 결정하고, 라우팅 테이블을 참조하여 다음 홉(Next Hop)으로 패킷을 전달하는 과정입니다.</p>
+<div class="grid">
+<div class="tile"><strong>정적 라우팅</strong><span class="tag">수동 설정</span><p>관리자가 목적지 네트워크와 다음 홉 또는 출구 인터페이스를 직접 지정합니다.</p></div>
+<div class="tile"><strong>동적 라우팅</strong><span class="tag green">자동 학습</span><p>라우터가 라우팅 프로토콜로 경로 정보를 교환하고 토폴로지 변화에 따라 경로를 갱신합니다.</p></div>
+</div>
+<h3>정적 라우팅 vs 동적 라우팅</h3>
+<div class="tablewrap"><table><thead><tr><th>구분</th><th>정적 라우팅(Static)</th><th>동적 라우팅(Dynamic)</th></tr></thead><tbody>
+<tr><td>경로 설정</td><td>관리자가 수동으로 설정</td><td>라우팅 프로토콜을 통해 자동 학습</td></tr>
+<tr><td>경로 변경</td><td>네트워크 변경 시 관리자가 수정</td><td>토폴로지 변화에 따라 경로 재계산·갱신</td></tr>
+<tr><td>장애 대응</td><td>별도 백업 경로 설정이 없으면 자동 우회가 제한적</td><td>대체 경로가 있으면 수렴 과정을 거쳐 우회 가능</td></tr>
+<tr><td>자원 사용</td><td>일반적으로 적음</td><td>프로토콜 처리 및 정보 교환에 자원 사용</td></tr>
+<tr><td>적합 환경</td><td>소규모·변화가 적은 네트워크, 기본 경로</td><td>중대형·변화가 잦은 네트워크</td></tr>
+</tbody></table></div>
+<div class="callout blue"><strong>주의:</strong> 동적 라우팅이라고 해서 항상 가장 빠른 경로를 선택하는 것은 아닙니다. RIP의 홉 수, OSPF의 비용(Cost), EIGRP의 복합 메트릭처럼 프로토콜마다 경로 선택 기준이 다릅니다.</div>
+</section>
+<section class="panel">
+<h2>2. AS(Autonomous System, 자율 시스템)</h2>
+<p>하나의 관리 주체가 공통된 라우팅 정책에 따라 관리하는 IP 네트워크 집합입니다. 인터넷은 여러 AS가 서로 연결된 구조입니다.</p>
+<div class="flow"><div>AS 100<br><small>통신사 A</small></div><span>⇄ EGP / BGP ⇄</span><div>AS 200<br><small>통신사 B</small></div></div>
+<p class="note">각 AS 내부에서는 IGP를 사용하고, 서로 다른 AS 사이에서는 EGP 계열 프로토콜을 사용합니다.</p>
+</section>
+<section class="panel">
+<h2>3. IGP (Interior Gateway Protocol)</h2>
+<span class="tag">AS 내부 라우팅</span>
+<p class="desc">하나의 자율 시스템(AS) 내부에서 라우터끼리 경로 정보를 교환하는 라우팅 프로토콜의 총칭입니다.</p>
+<div class="grid">
+<div class="tile"><strong>RIP</strong><span class="tag">거리 벡터</span><p>홉(Hop) 수를 메트릭으로 사용합니다. 최대 15홉까지 도달 가능하며 16홉은 도달 불가로 판단합니다.</p></div>
+<div class="tile"><strong>OSPF</strong><span class="tag">링크 상태</span><p>링크 상태 정보를 교환하고 SPF(Dijkstra) 알고리즘으로 최단 경로 트리를 계산합니다. 메트릭은 Cost입니다.</p></div>
+<div class="tile"><strong>EIGRP</strong><span class="tag purple">하이브리드* / 고급 거리 벡터</span><p>DUAL 알고리즘을 사용합니다. 대역폭과 지연 등을 이용한 복합 메트릭으로 경로를 선택합니다.</p></div>
+<div class="tile"><strong>IS-IS</strong><span class="tag">링크 상태</span><p>링크 상태 정보를 기반으로 SPF 알고리즘을 수행하는 IGP입니다. 대규모 사업자 네트워크 등에서 사용됩니다.</p></div>
+</div>
+<h3>IGP 주요 프로토콜 비교</h3>
+<div class="tablewrap"><table><thead><tr><th>프로토콜</th><th>라우팅 방식</th><th>알고리즘 / 메트릭</th><th>핵심 암기</th></tr></thead><tbody>
+<tr><td>RIP</td><td>거리 벡터</td><td>Bellman-Ford 계열 / 홉 수</td><td>최대 15홉, 16은 무한대</td></tr>
+<tr><td>OSPF</td><td>링크 상태</td><td>SPF(Dijkstra) / Cost</td><td>링크 상태, 최단 경로</td></tr>
+<tr><td>EIGRP</td><td>고급 거리 벡터</td><td>DUAL / 대역폭·지연 등 복합 메트릭</td><td>하이브리드라고도 표현</td></tr>
+<tr><td>IS-IS</td><td>링크 상태</td><td>SPF / 링크 메트릭</td><td>대규모 네트워크에서 사용</td></tr>
+</tbody></table></div>
+<h3>EIGRP를 하이브리드라고 부르는 이유</h3>
+<p>EIGRP는 거리 벡터 프로토콜처럼 이웃 라우터와 경로 정보를 교환하면서, 링크 상태 방식의 장점으로 설명되는 빠른 수렴과 부분·증분 업데이트 등의 특성을 함께 갖습니다. 그래서 일부 교재에서는 <strong>하이브리드 라우팅 프로토콜</strong>이라고 부릅니다.</p>
+<div class="callout"><strong>정확한 기술 분류:</strong> Cisco의 EIGRP는 일반적으로 <strong>고급 거리 벡터(Advanced Distance Vector)</strong> 라우팅 프로토콜로 분류합니다. 링크 상태 프로토콜 그 자체는 아닙니다. 시험 교재의 '하이브리드' 표현과 기술적 분류를 함께 기억하세요.</div>
+<h3>EIGRP 핵심 용어</h3>
+<ul>
+<li><strong>DUAL (Diffusing Update Algorithm):</strong> 루프가 없는 경로를 계산하고 빠른 수렴을 지원하는 알고리즘</li>
+<li><strong>Successor:</strong> 목적지로 가는 최적 경로의 다음 홉</li>
+<li><strong>Feasible Successor:</strong> 조건을 만족하는 후속 대체 경로</li>
+<li><strong>복합 메트릭:</strong> 기본적으로 대역폭과 지연을 중심으로 경로 비용을 계산하며, 설정에 따라 신뢰도·부하 등도 반영 가능</li>
+<li><strong>부분·증분 업데이트:</strong> 변화가 발생한 경로 정보를 필요한 이웃에게 전달하며 전체 테이블을 주기적으로 통째로 보내는 방식과 다름</li>
+</ul>
+</section>
+<section class="panel">
+<h2>4. EGP (Exterior Gateway Protocol)</h2>
+<span class="tag green">AS 간 라우팅</span>
+<p class="desc">서로 다른 자율 시스템(AS) 사이에서 라우팅 정보를 교환하는 프로토콜의 분류입니다. 현재 인터넷의 대표적인 AS 간 라우팅 프로토콜은 BGP입니다.</p>
+<div class="tile"><strong>BGP (Border Gateway Protocol)</strong><span class="tag green">경로 벡터(Path Vector)</span><p>서로 다른 AS 간 경로 정보를 교환합니다. AS-PATH 등의 경로 속성과 라우팅 정책을 바탕으로 경로를 선택합니다.</p></div>
+<h3>BGP 주요 특징</h3>
+<ul>
+<li>서로 다른 AS 사이의 라우팅에 사용되는 대표적인 프로토콜</li>
+<li>경로 벡터(Path Vector) 방식</li>
+<li>AS-PATH 속성으로 경유하는 AS 경로를 확인하고 루프 방지에 활용</li>
+<li>관리자의 정책(Policy)에 따른 경로 선택이 중요</li>
+<li>TCP 179번 포트를 사용</li>
+<li>eBGP는 서로 다른 AS 사이, iBGP는 동일 AS 내부의 BGP 피어 사이에서 사용</li>
+</ul>
+<div class="callout blue"><strong>용어 구분:</strong> EGP는 외부 게이트웨이 프로토콜이라는 일반적인 분류명으로 쓰입니다. 한편 EGP라는 이름의 초기 라우팅 프로토콜도 존재했지만, 오늘날 인터넷의 AS 간 라우팅은 주로 BGP가 담당합니다.</div>
+</section>
+<section class="panel">
+<h2>5. 전체 구조 한눈에 보기</h2>
+<div class="flow"><div>라우팅</div><span>→</span><div>정적 / 동적</div></div>
+<div class="grid">
+<div class="tile"><strong>정적 라우팅</strong><p>관리자가 직접 경로 설정</p></div>
+<div class="tile"><strong>동적 라우팅</strong><p>라우팅 프로토콜로 자동 경로 학습</p><hr><strong>IGP</strong><p>AS 내부: RIP · OSPF · EIGRP · IS-IS</p><strong>EGP</strong><p>AS 간: BGP</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>6. 정보보안기사 시험 핵심 암기</h2>
+<div class="tablewrap"><table><thead><tr><th>문제 키워드</th><th>정답</th></tr></thead><tbody>
+<tr><td>관리자가 직접 경로를 설정</td><td><strong>정적 라우팅</strong></td></tr>
+<tr><td>라우터가 경로 정보를 자동으로 교환</td><td><strong>동적 라우팅</strong></td></tr>
+<tr><td>하나의 AS 내부 라우팅</td><td><strong>IGP</strong></td></tr>
+<tr><td>서로 다른 AS 간 라우팅</td><td><strong>EGP</strong></td></tr>
+<tr><td>홉 수 기반, 최대 15홉</td><td><strong>RIP</strong></td></tr>
+<tr><td>링크 상태, SPF(Dijkstra)</td><td><strong>OSPF</strong></td></tr>
+<tr><td>하이브리드라고도 부름, DUAL</td><td><strong>EIGRP</strong></td></tr>
+<tr><td>링크 상태 기반 IGP</td><td><strong>IS-IS</strong></td></tr>
+<tr><td>경로 벡터, AS-PATH, TCP 179번</td><td><strong>BGP</strong></td></tr>
+</tbody></table></div>
+<div class="callout"><strong>암기 문장</strong><br>RIP는 거리 벡터와 홉 수, OSPF는 링크 상태와 SPF, EIGRP는 하이브리드 표현과 DUAL, IS-IS는 링크 상태, BGP는 AS 간 경로 벡터입니다.</div>
+</section>
+<div class="footer">학습용 요약 자료입니다. EIGRP의 '하이브리드'는 시험 교재에서 널리 쓰이는 설명이며, 기술적으로는 고급 거리 벡터 방식으로 분류하는 것이 정확합니다.</div>
+</main>
+</body>
+</html>
