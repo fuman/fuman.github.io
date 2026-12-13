@@ -3,31 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="정보보안기사 시험 대비 개인 학습 자료">
-<title>My Study Library | 정보보안기사</title>
+<meta name="description" content="정보보안기사 과목별 학습 목차와 세부 학습 자료">
+<title>정보보안기사 학습 목차 | My Study Library</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182235;font:16px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif}
-main{max-width:900px;margin:0 auto;padding:48px 22px}
-header{background:#172554;color:white;padding:34px;border-radius:22px}
-h1{margin:0 0 8px;font-size:30px}header p{margin:0;color:#bfdbfe}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
-a.card{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #dce3ed;border-radius:16px;padding:22px;box-shadow:0 5px 20px #1b2a4410}
-a.card:hover{border-color:#2457c5;transform:translateY(-2px)}
-.icon{font-size:28px}h2{font-size:19px;margin:8px 0 4px}small{color:#627087}
-footer{margin-top:30px;color:#627087;font-size:13px}
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#182235;--muted:#64748b;--line:#dce3ed;--navy:#172554;--blue:#2457c5;--soft:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+main{max-width:920px;margin:0 auto;padding:38px 20px 56px}
+header{background:linear-gradient(135deg,#172554,#1e40af);color:#fff;padding:34px;border-radius:22px}
+.eyebrow{font-size:13px;color:#bfdbfe;letter-spacing:.06em}
+h1{margin:7px 0;font-size:clamp(26px,5vw,34px);line-height:1.3}
+header p{margin:0;color:#dbeafe}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:#334155;font-size:13px}
+.intro{color:var(--muted);margin:0 0 16px}
+.subject{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:13px 0;overflow:hidden;box-shadow:0 4px 16px #1b2a4408}
+.subject summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px;min-height:78px}
+.subject summary::-webkit-details-marker{display:none}
+.subject summary:hover{background:#f8fafc}
+.num{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:#e8eefc;color:#1e40af;font-weight:800}
+.subject-info{flex:1;min-width:0}
+.subject-title{font-size:17px;font-weight:800}
+.subject-desc{font-size:13px;color:var(--muted);margin-top:2px}
+.count{font-size:12px;color:#475569;background:#f1f5f9;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.chevron{font-size:18px;color:#64748b;transition:transform .2s}
+details[open] .chevron{transform:rotate(180deg)}
+.items{border-top:1px solid var(--line);padding:10px 14px 14px;background:#fbfcfe}
+.item{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:4px 0;border:1px solid transparent;border-radius:11px;text-decoration:none;color:inherit}
+.item:hover{background:#fff;border-color:#cbd5e1}
+.item-icon{font-size:21px;width:28px;text-align:center;flex:0 0 28px}
+.item-main{flex:1;min-width:0}
+.item-title{font-weight:700}
+.item-desc{font-size:13px;color:var(--muted);margin-top:1px}
+.arrow{color:#94a3b8}
+.empty{padding:15px 14px;color:#94a3b8;font-size:14px}
+.tip{background:var(--soft);border-left:4px solid #3b82f6;padding:14px 16px;border-radius:10px;margin:20px 0;color:#1e3a8a;font-size:14px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:600px){main{padding:18px 12px 40px}header{padding:25px 20px}.subject summary{padding:15px 13px;gap:10px}.num{width:35px;height:35px;flex-basis:35px}.subject-title{font-size:15px}.subject-desc{font-size:12px}.count{font-size:11px;padding:3px 7px}.item{padding:11px 7px}}
 </style>
 </head>
-<body><main>
-<header><h1>My Study Library</h1><p>개인 학습 지식 아카이브 · 정보보안기사</p></header>
-<section class="grid">
-<a class="card" href="./security/network-basics.html"><div class="icon">🌐</div><h2>네트워크 기초 및 프로토콜</h2><small>TCP 헤더 · UAPRSF · TCP/UDP · IP · ICMP 등</small></a>
-<a class="card" href="./security/network-attacks.html"><div class="icon">🛡️</div><h2>네트워크·시스템 공격 정리</h2><small>스니핑 · DoS/DDoS · 스푸핑 · 스캔 · 세션 · 웹 공격 등</small></a>
-<a class="card" href="./security/port-scan.html"><div class="icon">🔎</div><h2>TCP 포트 스캔 정리</h2><small>TCP Connect · SYN · FIN · NULL · Xmas · ACK · Nmap</small></a>
-<a class="card" href="./security/wep.html"><div class="icon">📶</div><h2>WEP 무선랜 보안 취약점</h2><small>IV 재사용 · RC4/FMS 공격 · CRC-32 · 재전송 공격</small></a>
-<a class="card" href="./security/vpn-ipsec.html"><div class="icon">🔐</div><h2>VPN · NAT · VLAN · IPsec</h2><small>AH · ESP 헤더 구조 · 동작 모드 · 보안 서비스 6가지</small></a>
-<a class="card" href="./security/routing-igp-egp.html"><div class="icon">🧭</div><h2>라우팅 · IGP · EGP</h2><small>정적·동적 라우팅 · RIP · OSPF · EIGRP · IS-IS · BGP</small></a>
-<a class="card" href="./security/ssl-tls.html"><div class="icon">🔒</div><h2>SSL / TLS 보안</h2><small>핸드셰이크 · RTT · DTLS · POODLE · BEAST · Heartbleed · CRIME · BREACH</small></a>
-<a class="card" href="./security/dns.html"><div class="icon">🌍</div><h2>DNS 구성과 보안</h2><small>DNS 계층 · 레코드 · 캐싱 · Zone Transfer · DNS 공격 · nslookup · dig</small></a>\n<a class="card" href="./security/http-status-codes.html"><div class="icon">🌐</div><h2>HTTP 응답 상태 코드</h2><small>1xx 정보 · 2xx 성공 · 3xx 리다이렉션 · 4xx 클라이언트 오류 · 5xx 서버 오류</small></a>
-</section>
-<footer>학습용 개인 자료입니다. 내용은 시험 학습을 위한 요약이며, 최신 보안 권고 및 제품별 동작과 다를 수 있습니다.</footer>
-</main></body></html>
+<body>
+<main>
+<header>
+<div class="eyebrow">MY STUDY LIBRARY · CERTIFICATE PREPARATION</div>
+<h1>정보보안기사 학습 목차</h1>
+<p>과목별로 정리하고, 필요한 세부 학습 자료를 선택해서 공부하세요.</p>
+</header>
+
+<div class="summary">
+<span class="pill">📚 과목별 목차 구성</span>
+<span class="pill">🗂️ 세부 항목 접기·펼치기</span>
+<span class="pill">📝 학습 자료 지속 추가</span>
+</div>
+<p class="intro">과목을 선택하면 해당 과목의 세부 학습 페이지가 펼쳐집니다. 처음에는 목차만 표시되므로 원하는 분야에 집중할 수 있습니다.</p>
+
+<details class="subject">
+<summary><span class="num">01</span><span class="subject-info"><span class="subject-title">시스템 보안</span><span class="subject-desc">운영체제 · 서버 보안 · 계정 및 접근통제 · 시스템 공격</span></span><span class="count">자료 준비 중</span><span class="chevron">⌄</span></summary>
+<div class="items"><div class="empty">시스템 보안 학습 자료를 이 항목에 추가할 예정입니다.</div></div>
+</details>
+
+<details class="subject">
+<summary><span class="num">02</span><span class="subject-info"><span class="subject-title">네트워크 보안</span><span class="subject-desc">네트워크 기초 · 프로토콜 · 라우팅 · 무선랜 · 네트워크 공격</span></span><span class="count">8개 학습 자료</span><span class="chevron">⌄</span></summary>
+<div class="items">
+<a class="item" href="./security/network-basics.html"><span class="item-icon">🌐</span><span class="item-main"><span class="item-title">네트워크 기초 및 프로토콜</span><span class="item-desc">TCP 헤더 · UAPRSF · TCP/UDP · IP · ICMP</span></span><span class="arrow">›</span></a>
+<a class="item" href="./security/routing-igp-egp.html"><span class="item-icon">🧭</span><span class="item-main"><span class="item-title">라우팅 · IGP · EGP</span><span class="item-desc">정적·동적 라우팅 · RIP · OSPF · EIGRP · IS-IS · BGP</span></span><span class="arrow">›</span></a>
+<a class="item" href="./security/vpn-ipsec.html"><span class="item-icon">🔐</span><span class="item-main"><span class="item-title">VPN · NAT · VLAN · IPsec</span><span class="item-desc">AH · ESP 헤더 구조 · 동작 모드 · 보안 서비스</span></span><span class="arrow">›</span></a>
+<a class="item" href="./security/wep.html"><span class="item-icon">📶</span><span class="item-main"><span class="item-title">WEP 무선랜 보안 취약점</span><span class="item-desc">IV 재사용 · RC4/FMS 공격 · CRC-32 · 재전송 공격</span></span><span class="arrow">›</span></a>
+<a class="item" href="./security/ssl-tls.html"><span class="item-icon">🔒</span><span class="item-main"><span class="item-title">SSL / TLS 보안</span><span class="item-desc">핸드셰이크 · RTT · DTLS · POODLE · BEAST · Heartbleed · CRIME · BREACH</span></span><span class="arrow">›</span></a>
+<a class="item" href="./security/dns.html"><span class="item-icon">🌍</span><span class="item-main"><span class="item-title">DNS 구성과 보안</span><span class="item-desc">DNS 계층 · 레코드 · 캐싱 · Zone Transfer · DNS 공격 · nslookup · dig</span></span><span class="arrow">›</span></a>
+<a class="item" href="./security/port-scan.html"><span class="item-icon">🔎</span><span class="item-main"><span class="item-title">TCP 포트 스캔</span><span class="item-desc">TCP Connect · SYN · FIN · NULL · Xmas · ACK · Nmap</span></span><span class="arrow">›</span></a>
+<a class="item" href="./security/network-attacks.html"><span class="item-icon">🛡️</span><span class="item-main"><span class="item-title">네트워크·시스템 공격</span><span class="item-desc">스니핑 · DoS/DDoS · 스푸핑 · 세션 하이재킹 · 각종 공격</span></span><span class="arrow">›</span></a>
+</div>
+</details>
+
+<details class="subject">
+<summary><span class="num">03</span><span class="subject-info"><span class="subject-title">애플리케이션 보안</span><span class="subject-desc">웹 보안 · HTTP · 인증 및 세션 · 입력값 검증 · 주요 취약점</span></span><span class="count">1개 학습 자료</span><span class="chevron">⌄</span></summary>
+<div class="items">
+<a class="item" href="./security/http-status-codes.html"><span class="item-icon">🌐</span><span class="item-main"><span class="item-title">HTTP 응답 상태 코드</span><span class="item-desc">1xx 정보 · 2xx 성공 · 3xx 리다이렉션 · 4xx 클라이언트 오류 · 5xx 서버 오류</span></span><span class="arrow">›</span></a>
+</div>
+</details>
+
+<details class="subject">
+<summary><span class="num">04</span><span class="subject-info"><span class="subject-title">정보보안 일반</span><span class="subject-desc">암호학 · 인증 · 접근통제 · 전자서명 · PKI</span></span><span class="count">자료 준비 중</span><span class="chevron">⌄</span></summary>
+<div class="items"><div class="empty">암호학, 인증 및 접근통제 등 학습 자료를 추가할 예정입니다.</div></div>
+</details>
+
+<details class="subject">
+<summary><span class="num">05</span><span class="subject-info"><span class="subject-title">정보보안 관리 및 법규</span><span class="subject-desc">정보보호 관리체계 · 위험관리 · 보안 거버넌스 · 관련 법규</span></span><span class="count">자료 준비 중</span><span class="chevron">⌄</span></summary>
+<div class="items"><div class="empty">정보보안 관리 및 법규 학습 자료를 추가할 예정입니다.</div></div>
+</details>
+
+<div class="tip"><b>학습 자료 구성 원칙</b><br>새로운 내용을 정리할 때는 해당 과목의 세부 항목으로 연결합니다. 기존 학습 페이지 주소는 유지하여 즐겨찾기와 기존 링크가 깨지지 않도록 합니다.</div>
+
+<footer>개인 학습 지식 아카이브 · 정보보안기사 시험 대비<br>세부 목차는 학습 자료가 추가될 때마다 확장됩니다.</footer>
+</main>
+</body>
+</html>
