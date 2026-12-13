@@ -74,7 +74,7 @@ def main():
         "version": 1,
         "generated": __import__("datetime").date.today().isoformat(),
         "documents": documents
-    }, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Indexed {len(documents)} HTML files into {OUTPUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":
