@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const $=s=>document.querySelector(s), input=$("#q"), category=$("#category"), results=$("#results"), count=$("#count"), status=$("#status");let docs=[];
-const norm=s=>(s||"").toLowerCase().normalize("NFKC").replaceAll("·"," ").replaceAll("ㆍ"," ").split(" ").filter(Boolean).join(" ");
+const norm=s=>[...(s||"").toLowerCase().normalize("NFKC")].map(c=>/[가-힣ㄱ-ㅎㅏ-ㅣa-z0-9_-]/.test(c)?c:" ").join("").split(" ").filter(Boolean).join(" ");
 function choseong(s){const initials="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";return [...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<=11171?initials[Math.floor(n/588)]:c}).join("")}
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
 function snippet(d,terms){const text=d.content||d.description||"";const lower=norm(text);let pos=-1;for(const t of terms){pos=lower.indexOf(t);if(pos>=0)break}if(pos<0)return (d.description||text).slice(0,210);const start=Math.max(0,pos-75);return (start?"…":"")+text.slice(start,start+230)+(start+230<text.length?"…":"")}
