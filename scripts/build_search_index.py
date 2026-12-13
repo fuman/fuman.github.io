@@ -40,7 +40,7 @@ class TextExtractor(HTMLParser):
     def handle_data(self, data):
         if self.skip:
             return
-        text = re.sub(r"\\s+", " ", data).strip()
+        text = re.sub(r"\s+", " ", data).strip()
         if not text:
             return
         self.parts.append(text)
@@ -59,7 +59,7 @@ def main():
         meta = metadata.get(relative, {})
         title = " ".join(parser.title).strip() or " ".join(parser.h1).strip() or path.stem
         heading = " ".join(parser.h1).strip()
-        content = re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+        content = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
         documents.append({
             "url": relative,
             "category": meta.get("category", "미분류"),
