@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="정보보안기사 대비 HTTP 응답 상태 코드 1xx~5xx 의미, 주요 코드, 비교 및 암기법">
+<title>HTTP 응답 상태 코드 | 정보보안기사</title>
+<style>
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#182235;--muted:#64748b;--line:#dce3ed;--blue:#1d4ed8;--navy:#172554;--green:#15803d;--orange:#c2410c;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 18px 60px}
+header{background:linear-gradient(135deg,#172554,#1e40af);color:#fff;padding:34px 30px;border-radius:22px}
+header .eyebrow{font-size:13px;letter-spacing:.08em;color:#bfdbfe}h1{font-size:clamp(27px,5vw,38px);line-height:1.25;margin:8px 0 10px}header p{margin:0;color:#dbeafe}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:#334155;text-decoration:none;font-size:14px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 5px 18px #1b2a4408}
+h2{font-size:23px;margin:0 0 14px}h3{font-size:18px;margin:18px 0 8px}.lead{color:var(--muted);margin-top:-5px}
+.memory{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.memory article{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fbfdff}
+.memory b{display:block;font-size:25px;color:var(--blue)}.memory span{font-weight:700}.memory small{display:block;color:var(--muted);margin-top:3px}
+table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f5f9;color:#334155}td:first-child{font-weight:800;white-space:nowrap;width:72px}
+.group-title{display:flex;align-items:center;gap:10px}.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:#e0e7ff;color:#1e40af}.g1{border-left:5px solid #64748b}.g2{border-left:5px solid var(--green)}.g3{border-left:5px solid #2563eb}.g4{border-left:5px solid var(--orange)}.g5{border-left:5px solid var(--red)}
+.note{padding:14px 16px;background:#eff6ff;border-radius:12px;border-left:4px solid #3b82f6;margin:12px 0}.warn{background:#fff7ed;border-left-color:#f97316}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.compare article{background:#f8fafc;border:1px solid var(--line);padding:15px;border-radius:12px}.compare strong{color:#1d4ed8}
+ol,ul{padding-left:22px}.answer{font-weight:700;color:var(--blue)}button{border:0;border-radius:10px;padding:11px 17px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.quiz-q{padding:15px 0;border-bottom:1px solid var(--line)}.quiz-q:last-child{border:0}.quiz-q label{display:block;margin:7px 0;color:#334155}.result{margin-top:14px;padding:14px;border-radius:12px;background:#f1f5f9}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+@media(max-width:600px){main{padding:14px 12px 40px}header{padding:25px 20px}section{padding:18px 15px}table{font-size:14px}th,td{padding:9px 8px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">정보보안기사 · 웹/네트워크 보안</div>
+<h1>HTTP 응답 상태 코드</h1>
+<p>서버가 클라이언트의 HTTP 요청을 어떻게 처리했는지 알려주는 세 자리 숫자</p>
+</header>
+<nav aria-label="페이지 목차">
+<a href="#overview">전체 구조</a><a href="#1xx">1xx 정보</a><a href="#2xx">2xx 성공</a><a href="#3xx">3xx 이동</a><a href="#4xx">4xx 클라이언트 오류</a><a href="#5xx">5xx 서버 오류</a><a href="#compare">헷갈리는 코드</a><a href="#quiz">확인 문제</a>
+</nav>
+
+<section id="overview">
+<h2>1. 가장 먼저 외울 전체 구조</h2>
+<p class="lead">첫 번째 숫자만 보면 응답의 큰 의미를 알 수 있습니다.</p>
+<div class="memory">
+<article><b>1xx</b><span>정보</span><small>요청을 받았으며 처리 진행 중</small></article>
+<article><b>2xx</b><span>성공</span><small>요청을 정상적으로 처리</small></article>
+<article><b>3xx</b><span>리다이렉션</span><small>추가 동작 또는 다른 URI로 이동</small></article>
+<article><b>4xx</b><span>클라이언트 오류</span><small>요청 내용·인증·권한 등에 문제</small></article>
+<article><b>5xx</b><span>서버 오류</span><small>서버가 요청을 처리하지 못함</small></article>
+</div>
+<div class="note"><b>암기 문장: 정·성·이·클·서</b><br>정보 → 성공 → 이동 → 클라이언트 오류 → 서버 오류</div>
+</section>
+
+<section id="1xx" class="g1">
+<h2 class="group-title">2. 1xx : 정보 응답 <span class="tag">Informational</span></h2>
+<table><thead><tr><th>코드</th><th>명칭</th><th>의미</th></tr></thead><tbody>
+<tr><td>100</td><td>Continue</td><td>요청의 일부를 받았으며 클라이언트가 나머지를 계속 전송해도 됨</td></tr>
+<tr><td>101</td><td>Switching Protocols</td><td>클라이언트의 프로토콜 전환 요청을 서버가 수락</td></tr>
+</tbody></table>
+<p><b>암기:</b> 100은 계속, 101은 프로토콜 전환</p>
+</section>
+
+<section id="2xx" class="g2">
+<h2 class="group-title">3. 2xx : 성공 응답 <span class="tag">Success</span></h2>
+<table><thead><tr><th>코드</th><th>명칭</th><th>의미</th></tr></thead><tbody>
+<tr><td>200</td><td>OK</td><td>요청 성공</td></tr>
+<tr><td>201</td><td>Created</td><td>요청 성공으로 새로운 자원 생성</td></tr>
+<tr><td>202</td><td>Accepted</td><td>요청을 접수했으나 처리가 아직 완료되지 않음</td></tr>
+<tr><td>204</td><td>No Content</td><td>요청은 성공했지만 응답 본문이 없음</td></tr>
+</tbody></table>
+<p><b>암기:</b> 200 성공 · 201 생성 · 202 접수 · 204 본문 없음</p>
+</section>
+
+<section id="3xx" class="g3">
+<h2 class="group-title">4. 3xx : 리다이렉션 <span class="tag">Redirection</span></h2>
+<table><thead><tr><th>코드</th><th>명칭</th><th>의미</th></tr></thead><tbody>
+<tr><td>301</td><td>Moved Permanently</td><td>요청한 자원이 영구적으로 새 URI로 이동</td></tr>
+<tr><td>302</td><td>Found</td><td>자원이 일시적으로 다른 URI에 있음</td></tr>
+<tr><td>303</td><td>See Other</td><td>다른 URI를 GET 방식으로 조회하도록 안내</td></tr>
+<tr><td>304</td><td>Not Modified</td><td>자원이 변경되지 않았으므로 캐시된 자원을 사용</td></tr>
+<tr><td>307</td><td>Temporary Redirect</td><td>임시 리다이렉션이며 요청 메서드와 본문을 유지</td></tr>
+<tr><td>308</td><td>Permanent Redirect</td><td>영구 리다이렉션이며 요청 메서드와 본문을 유지</td></tr>
+</tbody></table>
+<div class="note"><b>핵심 암기:</b> 301 영구 이동 · 302 임시 이동 · 304 변경 없음(캐시 사용)</div>
+<p>307과 308은 리다이렉션 후에도 원래 HTTP 메서드를 유지한다는 점이 중요합니다. 301·302는 사용자 에이전트의 동작에 따라 POST가 GET으로 바뀌는 경우가 있을 수 있습니다.</p>
+</section>
+
+<section id="4xx" class="g4">
+<h2 class="group-title">5. 4xx : 클라이언트 오류 <span class="tag">Client Error</span></h2>
+<table><thead><tr><th>코드</th><th>명칭</th><th>의미</th></tr></thead><tbody>
+<tr><td>400</td><td>Bad Request</td><td>문법 오류 등 잘못된 요청</td></tr>
+<tr><td>401</td><td>Unauthorized</td><td>유효한 인증 정보가 없어 인증이 필요하거나 인증에 실패</td></tr>
+<tr><td>403</td><td>Forbidden</td><td>서버가 요청을 이해했지만 접근을 허용하지 않음</td></tr>
+<tr><td>404</td><td>Not Found</td><td>요청한 자원을 찾을 수 없음</td></tr>
+<tr><td>405</td><td>Method Not Allowed</td><td>해당 자원에서 허용하지 않는 HTTP 메서드 사용</td></tr>
+<tr><td>408</td><td>Request Timeout</td><td>서버가 요청을 기다리는 동안 시간 초과</td></tr>
+<tr><td>409</td><td>Conflict</td><td>현재 자원 상태와 요청이 충돌</td></tr>
+<tr><td>410</td><td>Gone</td><td>자원이 영구적으로 삭제되어 더 이상 이용할 수 없음</td></tr>
+<tr><td>413</td><td>Content Too Large</td><td>요청 본문 크기가 서버가 허용하는 한도를 초과</td></tr>
+<tr><td>429</td><td>Too Many Requests</td><td>일정 시간 동안 너무 많은 요청을 보냄</td></tr>
+</tbody></table>
+<div class="note warn"><b>시험 핵심: 401 vs 403</b><br>401 = 인증(Authentication) 문제 · 403 = 접근 권한(Authorization) 거부<br>쉽게 말해 401은 신원 확인, 403은 출입 권한의 문제입니다.</div>
+<p><b>암기:</b> 400 잘못된 요청 · 401 인증 · 403 금지 · 404 없음 · 405 메서드 금지</p>
+</section>
+
+<section id="5xx" class="g5">
+<h2 class="group-title">6. 5xx : 서버 오류 <span class="tag">Server Error</span></h2>
+<table><thead><tr><th>코드</th><th>명칭</th><th>의미</th></tr></thead><tbody>
+<tr><td>500</td><td>Internal Server Error</td><td>서버 내부에서 발생한 일반적인 오류</td></tr>
+<tr><td>501</td><td>Not Implemented</td><td>서버가 요청을 수행하는 데 필요한 기능을 지원하지 않음</td></tr>
+<tr><td>502</td><td>Bad Gateway</td><td>게이트웨이·프록시 서버가 상위 서버로부터 유효하지 않은 응답을 받음</td></tr>
+<tr><td>503</td><td>Service Unavailable</td><td>서버가 일시적으로 요청을 처리할 수 없음(과부하·점검 등)</td></tr>
+<tr><td>504</td><td>Gateway Timeout</td><td>게이트웨이·프록시 서버가 상위 서버의 응답을 제때 받지 못함</td></tr>
+</tbody></table>
+<div class="note warn"><b>시험 핵심: 502 vs 504</b><br>502 = 상위 서버에서 잘못된 응답을 받음<br>504 = 상위 서버의 응답을 기다리다 시간 초과</div>
+<p><b>암기:</b> 500 내부 오류 · 501 미구현 · 502 잘못된 응답 · 503 서비스 불가 · 504 시간 초과</p>
+</section>
+
+<section id="compare">
+<h2>7. 헷갈리는 상태 코드 비교</h2>
+<div class="compare">
+<article><strong>200 vs 201</strong><br>200은 요청 성공, 201은 새 자원 생성 성공</article>
+<article><strong>301 vs 302</strong><br>301은 영구 이동, 302는 임시 이동</article>
+<article><strong>401 vs 403</strong><br>401은 인증 문제, 403은 접근 권한 거부</article>
+<article><strong>404 vs 410</strong><br>404는 찾을 수 없음, 410은 영구적으로 사라짐</article>
+<article><strong>502 vs 504</strong><br>502는 잘못된 응답, 504는 응답 시간 초과</article>
+<article><strong>503 vs 504</strong><br>503은 서비스 이용 불가, 504는 게이트웨이 시간 초과</article>
+</div>
+</section>
+
+<section>
+<h2>8. 실생활 상황으로 이해하기</h2>
+<ol>
+<li><b>200 OK</b> : 로그인 요청이 정상 처리됨</li>
+<li><b>301 Moved Permanently</b> : 웹사이트 주소가 영구적으로 변경됨</li>
+<li><b>401 Unauthorized</b> : 로그인이 필요하거나 인증에 실패함</li>
+<li><b>403 Forbidden</b> : 로그인했지만 관리자 페이지 접근 권한이 없음</li>
+<li><b>404 Not Found</b> : 요청한 페이지가 존재하지 않음</li>
+<li><b>500 Internal Server Error</b> : 웹 애플리케이션 내부 오류 발생</li>
+<li><b>503 Service Unavailable</b> : 점검 또는 과부하로 서비스를 제공할 수 없음</li>
+</ol>
+</section>
+
+<section id="quiz">
+<h2>9. 실전 암기 확인 문제</h2>
+<p class="lead">각 문제의 정답을 선택하고 채점해 보세요.</p>
+<form id="quizForm">
+<div class="quiz-q"><b>문제 1. 로그인이 필요하거나 인증에 실패한 상태는?</b>
+<label><input type="radio" name="q1" value="0"> 200</label><label><input type="radio" name="q1" value="1"> 401</label><label><input type="radio" name="q1" value="2"> 403</label><label><input type="radio" name="q1" value="3"> 404</label></div>
+<div class="quiz-q"><b>문제 2. 인증 여부와 별개로 접근이 금지된 상태는?</b>
+<label><input type="radio" name="q2" value="0"> 400</label><label><input type="radio" name="q2" value="1"> 401</label><label><input type="radio" name="q2" value="2"> 403</label><label><input type="radio" name="q2" value="3"> 404</label></div>
+<div class="quiz-q"><b>문제 3. 요청한 페이지를 찾을 수 없는 상태는?</b>
+<label><input type="radio" name="q3" value="0"> 301</label><label><input type="radio" name="q3" value="1"> 304</label><label><input type="radio" name="q3" value="2"> 404</label><label><input type="radio" name="q3" value="3"> 500</label></div>
+<div class="quiz-q"><b>문제 4. 게이트웨이가 상위 서버 응답을 기다리다 시간 초과된 상태는?</b>
+<label><input type="radio" name="q4" value="0"> 500</label><label><input type="radio" name="q4" value="1"> 502</label><label><input type="radio" name="q4" value="2"> 503</label><label><input type="radio" name="q4" value="3"> 504</label></div>
+<div class="quiz-q"><b>문제 5. 자원이 변경되지 않아 캐시된 응답을 사용할 수 있는 상태는?</b>
+<label><input type="radio" name="q5" value="0"> 200</label><label><input type="radio" name="q5" value="1"> 301</label><label><input type="radio" name="q5" value="2"> 304</label><label><input type="radio" name="q5" value="3"> 404</label></div>
+<button type="button" id="grade">채점하기</button> <button type="reset" style="background:#64748b">다시 풀기</button>
+<div id="result" class="result" hidden aria-live="polite"></div>
+</form>
+</section>
+
+<section>
+<h2>10. 시험 직전 최종 암기표</h2>
+<div class="note">
+<b>1xx 정보 · 2xx 성공 · 3xx 이동 · 4xx 클라이언트 오류 · 5xx 서버 오류</b>
+</div>
+<table><tbody>
+<tr><td>200</td><td>성공</td><td>301</td><td>영구 이동</td></tr>
+<tr><td>302</td><td>임시 이동</td><td>304</td><td>변경 없음</td></tr>
+<tr><td>400</td><td>잘못된 요청</td><td>401</td><td>인증 필요</td></tr>
+<tr><td>403</td><td>접근 금지</td><td>404</td><td>자원 없음</td></tr>
+<tr><td>500</td><td>내부 서버 오류</td><td>502</td><td>잘못된 게이트웨이 응답</td></tr>
+<tr><td>503</td><td>서비스 이용 불가</td><td>504</td><td>게이트웨이 시간 초과</td></tr>
+</tbody></table>
+</section>
+<footer>정보보안기사 학습용 요약 자료 · HTTP 의미는 표준 정의를 기준으로 정리</footer>
+</main>
+<script>
+document.getElementById('grade').addEventListener('click',function(){
+ const answers={q1:'1',q2:'2',q3:'2',q4:'3',q5:'2'};
+ let score=0,missing=0;
+ Object.keys(answers).forEach(k=>{const v=document.querySelector('input[name="'+k+'"]:checked');if(!v)missing++;else if(v.value===answers[k])score++;});
+ const box=document.getElementById('result');box.hidden=false;
+ if(missing){box.textContent='아직 '+missing+'문제를 선택하지 않았습니다. 모든 문제에 답한 뒤 채점해 주세요.';return;}
+ box.innerHTML='<strong>결과: '+score+' / 5문제 정답</strong><br>'+ (score===5?'완벽합니다! 핵심 코드를 잘 기억하고 있습니다.':'틀린 문제를 다시 확인하고 401/403, 502/504를 비교해 보세요.');
+});
+document.getElementById('quizForm').addEventListener('reset',()=>{const box=document.getElementById('result');box.hidden=true;box.textContent='';});
+</script>
+</body></html>
