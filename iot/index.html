@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IIoT, ISA-95, 산업용 통신 및 제조 데이터 플랫폼 학습 자료">
+<title>IoT · 스마트팩토리 학습 | My Study Library</title>
+<style>
+:root{--bg:#f3f6fa;--paper:#fff;--ink:#172033;--muted:#617086;--line:#dce4ee;--blue:#1d4ed8;--teal:#0f766e;--soft:#eff6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 20px 60px}a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.back{color:var(--blue);text-decoration:none;font-weight:700}
+header{padding:30px;border-radius:20px;background:linear-gradient(135deg,#102b46,#0f766e);color:white}
+.eyebrow{font-size:12px;letter-spacing:.1em;color:#b8eee8}h1{font-size:clamp(27px,5vw,38px);line-height:1.25;margin:8px 0}header p{margin:0;color:#d8f5f1}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:#334155}
+h2{font-size:23px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 7px}.lead{color:var(--muted);margin:0 0 16px}
+.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .card{margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;background:#e0f2fe;color:#075985;margin-bottom:7px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f8;font-weight:800}
+.flow{display:grid;gap:8px;margin:15px 0}.layer{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 16px}.layer b{display:block}.layer small{color:var(--muted)}.down{text-align:center;color:#64748b;font-size:19px;line-height:1}
+.note{padding:14px 16px;background:#ecfdf5;border-left:4px solid #0f766e;border-radius:9px;color:#115e59}
+.warn{padding:14px 16px;background:#fff7ed;border-left:4px solid #ea580c;border-radius:9px;color:#9a3412}
+ul{padding-left:20px;margin:7px 0}li{margin:3px 0}.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:680px){main{padding:14px 12px 40px}.grid{grid-template-columns:1fr}header{padding:23px 19px}table{font-size:12px}th,td{padding:8px 7px}}
+</style></head>
+<body><main>
+<div class="top"><a class="back" href="../index.html">← 학습 홈</a><span class="muted">MY STUDY LIBRARY / IoT</span></div>
+<header><div class="eyebrow">INDUSTRIAL INTERNET OF THINGS</div><h1>IoT · 스마트팩토리 학습</h1><p>산업용 로봇과 제조 설비를 중심으로 센서 데이터가 제어·수집·분석·경영 의사결정으로 이어지는 구조를 이해합니다.</p></header>
+<div class="pills"><span class="pill">IIoT 5계층</span><span class="pill">ISA-95 L0~L4</span><span class="pill">SCADA / HMI</span><span class="pill">Kepware / OPC UA</span><span class="pill">ETL / MQTT / Historian</span></div>
+<h2>1. IIoT 5계층 구조</h2><p class="lead">IIoT를 이해하기 위한 개념적 구조입니다. 데이터가 현장에서 발생해 네트워크를 통해 전달되고, 플랫폼에서 처리된 뒤 업무와 경영에 활용되는 흐름입니다.</p>
+<div class="flow">
+<div class="layer"><b>⑤ Business · 비즈니스 계층</b><small>ERP, SCM, KPI, 원가·납기·경영 의사결정</small><br>예: 로봇 조립라인의 설비 가동률 저하를 확인하고 생산계획과 납기를 조정합니다.</div>
+<div class="down">↓</div>
+<div class="layer"><b>④ Application · 응용 계층</b><small>MES, 설비 모니터링, 품질관리, 예지보전</small><br>예: MES가 설비 이상 이력을 작업지시·정비요청과 연결합니다.</div>
+<div class="down">↓</div>
+<div class="layer"><b>③ Platform / Processing · 플랫폼·처리 계층</b><small>Edge, Cloud, 데이터베이스, 분석·AI, Digital Twin</small><br>예: 모터 온도 시계열을 저장하고 이상 패턴을 분석합니다.</div>
+<div class="down">↓</div>
+<div class="layer"><b>② Network / Communication · 통신 계층</b><small>산업용 Ethernet, OPC UA, MQTT, Modbus TCP, 5G</small><br>예: PLC의 온도 태그를 OPC UA로 전달하고 MQTT로 플랫폼에 배포합니다.</div>
+<div class="down">↓</div>
+<div class="layer"><b>① Device / Perception · 디바이스 계층</b><small>센서, PLC, 산업용 로봇, 모터, 액추에이터</small><br>예: 모터에 부착된 온도 센서가 현재 온도를 측정합니다.</div>
+</div>
+<div class="note"><b>핵심:</b> 5계층은 IIoT를 설명하기 위한 개념 모델입니다. ISA-95의 L0~L4와 목적·구분 기준이 다르므로 두 모델을 1:1로 대응시키면 안 됩니다.</div>
+<h2>2. ISA-95 제조 운영 계층 L0~L4</h2><p class="lead">ISA-95(IEC 62264)는 기업의 경영·물류 시스템과 제조 운영·제어 시스템 사이의 통합을 다루는 표준입니다.</p>
+<table><thead><tr><th>레벨</th><th>명칭</th><th>주요 기능</th><th>현장 예시</th></tr></thead><tbody>
+<tr><td><b>L4</b></td><td>Business Planning & Logistics</td><td>기업 계획·물류</td><td>ERP 생산계획, 구매, 재고, 원가, 납기</td></tr>
+<tr><td><b>L3</b></td><td>Manufacturing Operations Management</td><td>제조 운영 관리</td><td>MES/MOM 생산·품질·설비·재고·인력 운영</td></tr>
+<tr><td><b>L2</b></td><td>Monitoring & Supervisory Control</td><td>감시·감독 제어</td><td>SCADA, HMI, 공정 모니터링, 알람</td></tr>
+<tr><td><b>L1</b></td><td>Basic Control</td><td>기본 제어</td><td>PLC, 로봇 제어기, 모션 컨트롤러</td></tr>
+<tr><td><b>L0</b></td><td>Physical Process</td><td>실제 물리 공정</td><td>로봇 동작, 모터 회전, 용접, 부품 이송</td></tr>
+</tbody></table>
+<div class="card"><h3>모터 온도 85℃ 발생 사례</h3><ol><li><b>L0:</b> 모터와 온도 센서에서 실제 온도 변화가 발생합니다.</li><li><b>L1:</b> PLC/로봇 제어기가 센서값을 읽고 설정된 보호 로직을 수행합니다.</li><li><b>L2:</b> SCADA/HMI가 온도와 경보를 작업자에게 표시합니다.</li><li><b>L3:</b> MES/설비관리에서 이상 이력과 정비요청을 관리하고 생산 영향도를 판단합니다.</li><li><b>L4:</b> ERP에서 생산계획, 자재·납기 및 비용 영향을 검토합니다.</li></ol></div>
+<h2>3. L2와 L3 사이의 데이터 연계 영역</h2><p class="lead">ISA-95에 L2-L3 사이의 별도 공식 레벨이 추가되는 것은 아닙니다. 실제 구축에서는 데이터 수집·표준화·저장·전달 기능을 이 구간에 배치할 수 있습니다.</p>
+<div class="flow">
+<div class="layer"><b>L2 · SCADA / HMI</b><small>설비 상태, 알람, 온도, 압력</small></div><div class="down">↓</div>
+<div class="layer"><b>산업용 연결 · Kepware / OPC UA</b><small>PLC·로봇 프로토콜 연결, 태그 표준 인터페이스 제공</small></div><div class="down">↓</div>
+<div class="layer"><b>데이터 통합·처리 · Edge / ETL / Stream Processing</b><small>단위 변환, 코드 매핑, 정제, 필터링, 이벤트 처리</small></div><div class="down">↓</div>
+<div class="layer"><b>저장·메시징 · Historian / MQTT Broker / Kafka</b><small>시계열 이력 저장, 메시지 전달 및 시스템 간 배포</small></div><div class="down">↓</div>
+<div class="layer"><b>L3 · MES / MOM</b><small>생산·품질·설비 운영에 데이터 활용</small></div>
+</div>
+<h3>구성요소별 역할</h3>
+<table><thead><tr><th>기술</th><th>역할</th><th>예시</th></tr></thead><tbody>
+<tr><td>Kepware</td><td>산업 장비 연결 미들웨어</td><td>다양한 PLC 드라이버로 태그 수집</td></tr>
+<tr><td>OPC UA</td><td>산업 데이터 통신·정보 모델 표준</td><td>온도 값, 타임스탬프, 품질 상태 전달</td></tr>
+<tr><td>Edge Gateway</td><td>현장 근처 데이터 처리</td><td>필터링, 임시 저장, 프로토콜 변환</td></tr>
+<tr><td>ETL</td><td>데이터 추출·변환·적재</td><td>태그명·단위·설비코드 표준화 후 DB 적재</td></tr>
+<tr><td>MQTT Broker</td><td>경량 Pub/Sub 메시지 중계</td><td>설비 이벤트를 여러 구독 시스템에 전달</td></tr>
+<tr><td>Historian</td><td>시계열 설비 데이터 저장</td><td>모터 온도 변화 이력 조회</td></tr>
+</tbody></table>
+<div class="warn"><b>설계 주의:</b> ETL은 주로 이력·분석 데이터의 정제와 적재에 적합합니다. 긴급 정지나 보호 제어는 PLC/로봇 제어기에서 수행해야 하며, ETL이나 MES에 의존해서는 안 됩니다. 실시간 이벤트 전달은 OPC UA Subscription, MQTT, 스트리밍 처리 등을 검토합니다.</div>
+<h2>4. SCADA와 HMI</h2>
+<div class="grid"><div class="card"><span class="tag">HMI</span><h3>Human Machine Interface</h3><p>작업자가 장비 상태를 확인하고 조작하는 화면입니다.</p><ul><li>개별 로봇 운전 상태</li><li>수동·자동 운전 선택</li><li>알람 확인 및 리셋</li></ul></div><div class="card"><span class="tag">SCADA</span><h3>Supervisory Control and Data Acquisition</h3><p>여러 설비와 공정을 통합 감시하고 데이터를 수집합니다.</p><ul><li>라인 전체 상태 모니터링</li><li>알람·이력 관리</li><li>감독 수준의 제어</li></ul></div></div>
+<p class="muted">HMI는 장비 단위, SCADA는 공정·공장 단위 통합 감시에 초점을 두는 경우가 많습니다. 제품에 따라 기능이 통합되며, 모든 HMI가 반드시 L1 또는 L2 한 곳에만 고정되는 것은 아닙니다.</p>
+<h2>5. OPC UA와 MQTT 비교</h2>
+<table><thead><tr><th>구분</th><th>OPC UA</th><th>MQTT</th></tr></thead><tbody>
+<tr><td>중심 개념</td><td>산업 데이터 상호운용·정보 모델</td><td>경량 Pub/Sub 메시징</td></tr>
+<tr><td>통신 형태</td><td>Client/Server, PubSub</td><td>Broker 기반 Publish/Subscribe</td></tr>
+<tr><td>강점</td><td>타입·구조·상태·보안 등 산업 맥락 표현</td><td>느슨한 결합, 경량 전송, 다수 구독자</td></tr>
+<tr><td>예시</td><td>SCADA가 PLC 태그를 구독</td><td>Edge가 온도 이벤트를 Broker에 발행</td></tr>
+</tbody></table>
+<h2>6. 학습 순서</h2>
+<div class="grid">
+<div class="card"><span class="tag">01 · 기초</span><h3>IIoT 개념과 5계층</h3><p class="muted">IoT와 IIoT 차이, 데이터 흐름, 센서·액추에이터</p></div>
+<div class="card"><span class="tag">02 · 제조 표준</span><h3>ISA-95 L0~L4</h3><p class="muted">기업 시스템과 제조 운영 시스템의 역할 구분</p></div>
+<div class="card"><span class="tag">03 · 제어·감시</span><h3>PLC · HMI · SCADA</h3><p class="muted">제어와 감시, 알람 및 설비 데이터 수집</p></div>
+<div class="card"><span class="tag">04 · 연결</span><h3>Kepware · OPC UA</h3><p class="muted">산업 프로토콜, 태그, Client/Server</p></div>
+<div class="card"><span class="tag">05 · 데이터</span><h3>ETL · MQTT · Historian</h3><p class="muted">데이터 표준화, 메시징, 시계열 저장</p></div>
+<div class="card"><span class="tag">06 · 활용</span><h3>MES · 분석 · 예지보전</h3><p class="muted">제조 운영 데이터의 업무 활용과 AI 분석</p></div>
+</div>
+<footer>개인 학습 지식 아카이브 · IIoT / 스마트팩토리<br>개념 이해를 위한 학습 자료이며 실제 설계 시 장비·제품별 사양과 보안 요구사항을 확인해야 합니다.</footer>
+</main></body></html>
